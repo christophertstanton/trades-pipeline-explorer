@@ -17,7 +17,7 @@ img { max-width: 100%; }
 /* Layout: a working report. Sticky section bar, then for each section a narrow control rail beside the charts; one column on phones. */
 :root {
   --bg: #f6f7f5; --panel: #ffffff; --ink: #1c2430; --muted: #5d6877; --rule: #d9dee3; --soft: #eceff1;
-  --accent: #1d5d8c; --accent-soft: #d6e5f1; --mark: #c76a0a; --mark-soft: #f6e3cc; --good: #2f7a4f; --bad: #b23a2e;
+  --accent: #1d5d8c; --accent-soft: #d6e5f1; --accent-mid: #86b2d6; --mark: #c76a0a; --mark-soft: #f6e3cc; --good: #2f7a4f; --bad: #b23a2e;
   --sup: #9aa3ad;
   --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -26,10 +26,10 @@ img { max-width: 100%; }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #12161b; --panel: #1a2028; --ink: #e5e9ee; --muted: #9aa5b2; --rule: #2e3742; --soft: #232b35;
-  --accent: #6fa8d6; --accent-soft: #23384b; --mark: #f0a04b; --mark-soft: #3d2e1c; --good: #6cc08f; --bad: #ef7f72; --sup: #6b7682; color-scheme: dark; } }
+  --accent: #6fa8d6; --accent-soft: #23384b; --accent-mid: #3f6f98; --mark: #f0a04b; --mark-soft: #3d2e1c; --good: #6cc08f; --bad: #ef7f72; --sup: #6b7682; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #12161b; --panel: #1a2028; --ink: #e5e9ee; --muted: #9aa5b2; --rule: #2e3742; --soft: #232b35;
-  --accent: #6fa8d6; --accent-soft: #23384b; --mark: #f0a04b; --mark-soft: #3d2e1c; --good: #6cc08f; --bad: #ef7f72; --sup: #6b7682; color-scheme: dark; }
+  --accent: #6fa8d6; --accent-soft: #23384b; --accent-mid: #3f6f98; --mark: #f0a04b; --mark-soft: #3d2e1c; --good: #6cc08f; --bad: #ef7f72; --sup: #6b7682; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
@@ -89,13 +89,13 @@ svg .lab { fill: var(--ink); }
 svg .num { font-family: var(--f-mono); font-size: 11.5px; fill: var(--ink); }
 svg .axis { stroke: var(--rule); }
 svg .grid line { stroke: var(--soft); }
-.bar { fill: var(--accent); } .bar2 { fill: var(--mark); } .barsoft { fill: var(--accent-soft); }
+.bar { fill: var(--accent); } .bar2 { fill: var(--mark); } .barsoft { fill: var(--accent-mid); }
 .ci { stroke: var(--ink); stroke-width: 1.3; } .ref { stroke: var(--mark); stroke-width: 1.6; stroke-dasharray: 5 3; }
 .ref2 { stroke: var(--bad); stroke-width: 1.6; stroke-dasharray: 2 3; }
 .supbox { fill: none; stroke: var(--sup); stroke-dasharray: 3 3; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--accent); }
-.legend i.m { background: var(--mark); } .legend i.r { background: var(--bad); } .legend i.s { background: var(--accent-soft); height: 9px; }
+.legend i.m { background: var(--mark); } .legend i.r { background: var(--bad); } .legend i.s { background: var(--accent-mid); height: 9px; }
 .callout { border-left: 3px solid var(--mark); padding: 6px 12px; background: var(--mark-soft); color: var(--ink); font-size: 14px; max-width: 80ch; border-radius: 0 4px 4px 0; }
 .topics { display: flex; flex-wrap: wrap; gap: 6px; }
 .topics button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 14px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
@@ -168,12 +168,12 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
         <input type="range" id="a-growth" min="0" max="2" step="0.05" value="0">
         <span class="val" id="a-growth-v"></span></label>
       <label class="ctl" for="a-sector"><span>Show trades in sector</span><select id="a-sector"></select></label>
-      <p class="note">The Bureau of Labor Statistics projects employment in these trades to grow about 0.5% a year through 2035 (marked on the slider). Moving the slider adds that much growth to the number of new workers needed.</p>
+      <p class="note">The Bureau of Labor Statistics projects employment in these trades to grow about 0.5% a year through 2035, so the slider starts there. The lighter part of each bar is the extra hiring that growth requires. Set the slider to zero to see replacement alone.</p>
     </div>
     <div class="stack">
       <div class="tiles" id="a-tiles"></div>
       <div class="panel"><h3 id="a-chart-title"></h3><p class="note" id="a-chart-sub"></p><div id="a-chart"></div>
-        <div class="legend"><span><i></i>New workers needed (replacement only)</span><span><i class="s"></i>Needed including job growth</span><span><i class="m"></i>Young men actually entering, ages 16–29</span></div></div>
+        <div class="legend"><span><i></i>New workers needed (replacement only)</span><span id="a-leg-growth"><i class="s"></i>Needed including job growth</span><span><i class="m"></i>Young men actually entering, ages 16–29</span></div></div>
       <div class="panel"><h3 id="a-profile-title">Where workers join and leave, by age</h3><p class="note">Each bar shows the yearly change, in thousands, in the number of men of that age working in this group. Blue bars above zero are young men joining. Orange bars below zero are older men leaving, mostly through retirement. Click a bar in the chart above or a row in the table below to switch groups.</p><div id="a-profile"></div></div>
       <div class="panel"><h3>All figures for this view</h3><p class="note" id="a-table-note"></p><div class="scroll" id="a-table"></div></div>
     </div>
@@ -322,7 +322,8 @@ function hbars(host, rows, o = {}) {
       if (r.lo != null) { S("line", { x1: sx(r.lo), x2: sx(r.hi), y1: cy, y2: cy, class: "ci" }, gg); S("line", { x1: sx(r.lo), x2: sx(r.lo), y1: cy - 4, y2: cy + 4, class: "ci" }, gg); S("line", { x1: sx(r.hi), x2: sx(r.hi), y1: cy - 4, y2: cy + 4, class: "ci" }, gg); }
       if (r.u != null) S("circle", { cx: sx(r.u), cy, r: 4.5, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.6 }, gg);
       if (r.m != null) S("rect", { x: sx(r.m) - 2, y: y + 2, width: 4, height: bh - 4, fill: "var(--mark)" }, gg);
-      T(gg, Math.max(sx(r.v), r.hi != null ? sx(r.hi) : 0, r.m != null ? sx(r.m) + 3 : 0, r.u != null ? sx(r.u) + 5 : 0) + 5, cy + 4, o.vfmt ? o.vfmt(r.v) : fmt(r.v), { class: "num" });
+      const vf = o.vfmt || (x => fmt(x));
+      T(gg, Math.max(sx(r.v), r.v2 != null ? sx(r.v2) : 0, r.hi != null ? sx(r.hi) : 0, r.m != null ? sx(r.m) + 3 : 0, r.u != null ? sx(r.u) + 5 : 0) + 5, cy + 4, r.v2 != null ? `${vf(r.v)} → ${vf(r.v2)}` : vf(r.v), { class: "num" });
     }
     if (r.key != null && o.onclick) gg.addEventListener("click", () => o.onclick(r.key));
   });
@@ -340,7 +341,7 @@ const CUBE = {};
 async function j(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
 
 /* ================================================================ A */
-const A = { win: "2019-2024", level: "fam", metric: "needed_pct_cohort", growth: 0, sector: "all", unit: ["sec", "All trades (default)"], sort: null };
+const A = { win: "2019-2024", level: "fam", metric: "needed_pct_cohort", growth: null, sector: "all", unit: ["sec", "All trades (default)"], sort: null };
 function aUnits() {
   const w = A.win;
   const sec = Object.entries(ACS.sectors).map(([k, v]) => ({ id: ["sec", k], label: k, sector: k, d: v[w] }));
@@ -356,13 +357,14 @@ function aMetric(u, m) {
   return { v: 100 * d.share_55plus_t2 };
 }
 function renderA() {
-  $("#a-growth-v").textContent = A.growth ? `${fmt(A.growth, 2)}% a year` : "None (replacement only)";
+  $("#a-growth-v").textContent = A.growth ? `${fmt(A.growth, 2)}% a year${Math.abs(A.growth - 100 * ACS.meta.bls_growth_annual) < 0.03 ? " (government projection)" : ""}` : "None (replacement only)";
+  $("#a-leg-growth").hidden = !A.growth || A.metric === "share_55plus_t2";
   const yEnd = A.win.split("-")[1];
   const U = aUnits(), all = U.sec[0].d, coh = ACS.meta["cohort_" + A.win];
   const g = A.growth / 100 * all.stock_t2;
   $("#a-tiles").innerHTML = tile(`Men working in the trades, ${yEnd}`, kfmt(all.stock_t2), `${all.growth_pct < 0 ? "shrinking" : "growing"} ${fmt(Math.abs(all.growth_pct), 1)}% a year over the period`) +
     tile("Leave the trades each year", kfmt(all.exits), `on net; ${fmt(all.replacement_rate, 1)}% of the workforce`) +
-    tile("New workers needed", fmt(all.needed_pct_cohort + 100 * g / coh, 1) + "%", (A.growth ? `including ${fmt(A.growth, 2)}% job growth; ` : "") + `of the ${fmt(coh / 1e6, 1)} million young men at each age`, "mark") +
+    tile("New workers needed", fmt(all.needed_pct_cohort, 1) + "%" + (A.growth ? ` → ${fmt(all.needed_pct_cohort + 100 * g / coh, 1)}%` : ""), `of the ${fmt(coh / 1e6, 1)} million young men at each age` + (A.growth ? `: to replace workers who left, then also covering ${fmt(A.growth, 2)}% job growth` : ", to replace workers who left"), "mark") +
     tile("Young men actually entering", fmt(all.young_pct_cohort, 1) + "%", `ages 16–29, same basis; ${all.young_pct_cohort < all.needed_pct_cohort ? "below" : "above"} the need`, all.young_pct_cohort < all.needed_pct_cohort ? "bad" : "good");
   const lev = A.level, m = A.metric;
   let rows = lev === "sec" ? U.sec : lev === "fam" ? U.fam : U.occ;
@@ -412,7 +414,7 @@ function initA() {
   const initLevel = () => seg($("#a-level"), [["sec", "Sector"], ["fam", "Trade"], ["occ", "Job title"]], A.level, v => { A.level = v; if (v === "occ" && A.win !== "2019-2024") { A.win = "2019-2024"; seg($("#a-win"), ACS.windows.map(w => [w, w.replace("-", "–")]), A.win, vv => { A.win = vv; if (vv !== "2019-2024" && A.level === "occ") { A.level = "fam"; initLevel(); } renderA(); }); } renderA(); });
   initLevel();
   $("#a-metric").onchange = e => { A.metric = e.target.value; renderA(); };
-  const gr = $("#a-growth"); gr.oninput = () => { A.growth = +gr.value; renderA(); };
+  const gr = $("#a-growth"); A.growth = Math.round(2000 * ACS.meta.bls_growth_annual) / 20; gr.value = A.growth; gr.oninput = () => { A.growth = +gr.value; renderA(); };
   const dl = document.createElement("datalist"); dl.id = "a-growth-ticks"; dl.innerHTML = `<option value="${(100 * ACS.meta.bls_growth_annual).toFixed(2)}"></option>`; document.body.appendChild(dl); gr.setAttribute("list", "a-growth-ticks");
   options($("#a-sector"), [["all", "All sectors"]].concat(Object.keys(ACS.sectors).slice(1).map(s => [s, s])), "all");
   $("#a-sector").onchange = e => { A.sector = e.target.value; renderA(); };
