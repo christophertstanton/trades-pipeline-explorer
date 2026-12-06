@@ -102,7 +102,20 @@ svg .grid line { stroke: var(--soft); }
 .topics button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
-.out { font-family: var(--f-mono); font-size: 13px; }
+.out { font-family: var(--f-body); font-size: 13.5px; line-height: 1.6; }
+.guide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+@media (max-width: 900px) { .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .guide { grid-template-columns: minmax(0, 1fr); } }
+.guide a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); text-decoration: none; min-width: 0; }
+.guide a:hover { border-color: var(--accent); }
+.guide b { font-family: var(--f-display); font-size: 15.5px; }
+.guide span { font-size: 13.5px; color: var(--muted); }
+.guide .tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.about { margin-top: 14px; font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+dl.terms { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; font-size: 13.5px; max-width: 95ch; }
+@media (max-width: 600px) { dl.terms { grid-template-columns: minmax(0, 1fr); } dl.terms dd { margin-bottom: 6px; } }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; color: var(--muted); }
 footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
 .loading { color: var(--muted); font-style: italic; }
 @media (prefers-reduced-motion: no-preference) { .fade { transition: opacity .2s; } }
@@ -111,9 +124,16 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
 </head>
 <body>
 <header class="top wrap">
-  <div class="eyebrow">Companion to the paper · High school boys' plans and the skilled trades</div>
+  <div class="eyebrow">Research Findings on the Skilled Trades Talent Pipeline</div>
   <h1>Who will replace the trades workforce?</h1>
-  <p class="lede">Explore the paper's four pieces of evidence: how many young men the trades need each year, how far boys' stated plans go toward that number, what goes with planning on the trades, and how strongly boys' choices respond to pay. Survey estimates use the paper's main weight, which matches the U.S. population of boys aged 14–17 on parental education and region, and can be switched to unweighted. The samples are not representative on race or grade even after weighting.</p>
+  <p class="lede">This site presents results from a research collaboration between Harvard Business School Professor Christopher Stanton and BuildOps to understand the pipeline of workers going into the skilled trades. You can explore estimates built from U.S. Census Bureau and Bureau of Labor Statistics data on how workers flow into and out of construction and other trades, and where shortfalls may arise. Other sections present original research on high school boys' plans to enter the trades rather than other paths, and on how those plans respond to pay, threats from AI and perceived safety risks.</p>
+  <div class="guide">
+    <a href="#replacement"><span class="tag">Section A</span><b>Replacement needs</b><span>How many new workers the trades need each year just to replace people who retire or leave, by sector, trade and job.</span></a>
+    <a href="#shortfall"><span class="tag">Section B</span><b>Plans vs. needs</b><span>Whether the number of boys who plan to go into the trades is enough to cover that need, under assumptions you choose.</span></a>
+    <a href="#selection"><span class="tag">Section C</span><b>Who plans on the trades</b><span>How plans differ by family background, school, views on AI, job priorities, perceptions of the trades and safety concerns.</span></a>
+    <a href="#elasticity"><span class="tag">Section D</span><b>Response to pay</b><span>How much a higher wage changes a boy's choice between a union electrician job and a job that requires a college degree.</span></a>
+  </div>
+  <p class="about"><b>About the survey.</b> Between December 2025 and October 2026 we surveyed 1,275 boys in grades 9–11 across the United States, in six rounds run through two online survey companies. Online survey panels are not perfectly random samples. Unless you choose otherwise, survey results are adjusted ("weighted") so that respondents match all U.S. boys aged 14–17 in their parents' education and their region of the country. You can switch the adjustment off to see the raw answers. Even after the adjustment, respondents differ somewhat from the national population in race, ethnicity and grade, so treat the exact levels as approximate.</p>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
   <a href="#replacement"><b>A</b>Replacement needs</a>
@@ -125,115 +145,138 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
 <main class="wrap">
 <!-- ======================================================== A -->
 <section id="replacement" data-view>
-  <h2>How many entrants do the trades need?</h2>
-  <p class="lede">Synthetic-cohort accounting on the American Community Survey. Following each birth cohort of employed men across two survey years shows where the trades gain workers (young ages) and lose them (retirement and other exits). The entry needed to hold employment constant equals net exits. It is expressed per year, as a share of the stock, and as a share of one single-year cohort of young men.</p>
+  <h2>How many new workers do the trades need?</h2>
+  <p class="lede">Every year some trades workers retire, switch to other kinds of work or stop working. For the trades workforce not to shrink, at least as many new workers have to come in. We measure this with the Census Bureau's American Community Survey (ACS), a large annual survey of U.S. households, for 2015, 2019 and 2024. The method follows each age group over time. For example, if 100,000 men aged 55 worked in a trade in 2019 but only 80,000 men aged 60 did in 2024, then 20,000 left over those five years. Adding up these departures across all ages gives the number of new workers needed. We count men only, because the survey in the other sections covers boys and men hold most trades jobs.</p>
+  <dl class="terms">
+    <dt>New workers needed</dt><dd>The number of people who must enter each year to replace those who left, on net. It counts people leaving minus people returning, not every job change.</dd>
+    <dt>Share of one age group</dt><dd>New workers needed, as a percentage of all young men of a single age (about 2.3 million). For example, 17.8% means roughly one in six young men would have to go into the trades.</dd>
+    <dt>Young men actually entering</dt><dd>The net number of men aged 16–29 who joined the trades each year, measured the same way.</dd>
+    <dt>Time period</dt><dd>The two Census years being compared: 2015 to 2019, or 2019 to 2024.</dd>
+  </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl"><span>Window</span><div class="seg" id="a-win"></div></label>
-      <label class="ctl"><span>Level</span><div class="seg" id="a-level"></div></label>
-      <label class="ctl" for="a-metric"><span>Measure</span>
+      <label class="ctl"><span>Time period</span><div class="seg" id="a-win"></div></label>
+      <label class="ctl"><span>Group workers by</span><div class="seg" id="a-level"></div></label>
+      <label class="ctl" for="a-metric"><span>Show</span>
         <select id="a-metric">
-          <option value="needed_pct_cohort">Entry needed, % of a male cohort</option>
-          <option value="replacement_rate">Replacement rate, % of workers a year</option>
-          <option value="exits">Entrants needed a year</option>
-          <option value="share_55plus_t2">Share of workers aged 55+</option>
+          <option value="needed_pct_cohort">New workers needed, % of young men</option>
+          <option value="replacement_rate">Workers leaving, % of workforce</option>
+          <option value="exits">New workers needed, number</option>
+          <option value="share_55plus_t2">Workers aged 55 or older, %</option>
         </select></label>
-      <label class="ctl" for="a-growth"><span>Add employment growth</span>
+      <label class="ctl" for="a-growth"><span>Also cover job growth</span>
         <input type="range" id="a-growth" min="0" max="2" step="0.05" value="0">
         <span class="val" id="a-growth-v"></span></label>
-      <label class="ctl" for="a-sector"><span>Sector (detailed view)</span><select id="a-sector"></select></label>
-      <p class="note">Growth is applied to each unit's end-year stock. BLS projects 0.50% a year for all trades over 2025–35. The slider's tick sets the default.</p>
+      <label class="ctl" for="a-sector"><span>Show trades in sector</span><select id="a-sector"></select></label>
+      <p class="note">The Bureau of Labor Statistics projects employment in these trades to grow about 0.5% a year through 2035 (marked on the slider). Moving the slider adds that much growth to the number of new workers needed.</p>
     </div>
     <div class="stack">
       <div class="tiles" id="a-tiles"></div>
       <div class="panel"><h3 id="a-chart-title"></h3><p class="note" id="a-chart-sub"></p><div id="a-chart"></div>
-        <div class="legend"><span><i></i>Entry needed</span><span><i class="s"></i>Needed with growth</span><span><i class="m"></i>Actual net entry, men 16–29</span></div></div>
-      <div class="panel"><h3 id="a-profile-title">Net flows by age</h3><p class="note">Annual net change in employed men by age at the end of the window (thousands). Bars below zero are net exits. Select a row in the chart or the table to change the unit.</p><div id="a-profile"></div></div>
-      <div class="panel"><h3>Table</h3><p class="note" id="a-table-note"></p><div class="scroll" id="a-table"></div></div>
+        <div class="legend"><span><i></i>New workers needed (replacement only)</span><span><i class="s"></i>Needed including job growth</span><span><i class="m"></i>Young men actually entering, ages 16–29</span></div></div>
+      <div class="panel"><h3 id="a-profile-title">Where workers join and leave, by age</h3><p class="note">Each bar shows the yearly change, in thousands, in the number of men of that age working in this group. Blue bars above zero are young men joining. Orange bars below zero are older men leaving, mostly through retirement. Click a bar in the chart above or a row in the table below to switch groups.</p><div id="a-profile"></div></div>
+      <div class="panel"><h3>All figures for this view</h3><p class="note" id="a-table-note"></p><div class="scroll" id="a-table"></div></div>
     </div>
   </div>
 </section>
 
 <!-- ======================================================== B -->
 <section id="shortfall" data-view hidden>
-  <h2>Do boys' plans add up to the entry needed?</h2>
-  <p class="lede">The survey asks what each boy plans to do in his first year after high school. If a share <i>s</i> plan to start training for a skilled trade, a share <i>f</i> of them follow through, and a share <i>o</i> of other boys end up in the trades anyway, entry is <i>s·f + (1−s)·o</i> of a cohort. Compare that with the entry the trades need.</p>
+  <h2>Are enough boys planning to go into the trades?</h2>
+  <p class="lede">Our survey asked each boy what he plans to do in his first year after high school: start a bachelor's or associate's degree, begin training for a skilled trade (trade school or an apprenticeship), train for an allied health job, work full time or join the military. This section compares the share who plan on the trades with the number of new workers the trades need, from Section A. Not every boy who plans on the trades will follow through, and some boys with other plans will end up in the trades anyway. The sliders let you set both, and the page recalculates the gap.</p>
+  <dl class="terms">
+    <dt>Boys planning on the trades</dt><dd>The share of boys whose first-year plan is training for a skilled trade.</dd>
+    <dt>Follow-through</dt><dd>The share of those boys who actually enter the trades. 100% assumes every one of them does.</dd>
+    <dt>New workers needed</dt><dd>The share of one age group of young men who would have to enter each year (see Section A). You can choose what the need covers: replacing workers who left, adding projected job growth, or a 10-year projection.</dd>
+    <dt>Shortfall or surplus</dt><dd>The difference between the implied number of new workers and the need, in young men per year.</dd>
+  </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl" for="b-weight"><span>Weighting</span><select id="b-weight"></select></label>
-      <label class="ctl" for="b-est"><span>Plan share</span><select id="b-est"></select></label>
-      <label class="ctl" for="b-def"><span>Trades definition</span><select id="b-def"></select></label>
-      <label class="ctl" for="b-req"><span>Requirement</span><select id="b-req"></select></label>
-      <label class="ctl" for="b-ft"><span>Planners who follow through</span><input type="range" id="b-ft" min="0" max="100" step="1" value="100"><span class="val" id="b-ft-v"></span></label>
-      <label class="ctl" for="b-oth"><span>Other boys who enter anyway</span><input type="range" id="b-oth" min="0" max="10" step="0.5" value="0"><span class="val" id="b-oth-v"></span></label>
+      <label class="ctl" for="b-weight"><span>Survey adjustment</span><select id="b-weight"></select></label>
+      <label class="ctl" for="b-est"><span>Which survey estimate</span><select id="b-est"></select></label>
+      <label class="ctl" for="b-def"><span>Which jobs count as trades</span><select id="b-def"></select></label>
+      <label class="ctl" for="b-req"><span>Compare against</span><select id="b-req"></select></label>
+      <label class="ctl" for="b-ft"><span>Share of planners who actually enter</span><input type="range" id="b-ft" min="0" max="100" step="1" value="100"><span class="val" id="b-ft-v"></span></label>
+      <label class="ctl" for="b-oth"><span>Share of other boys who enter anyway</span><input type="range" id="b-oth" min="0" max="10" step="0.5" value="0"><span class="val" id="b-oth-v"></span></label>
     </div>
     <div class="stack">
       <div class="tiles" id="b-tiles"></div>
       <div class="callout" id="b-read"></div>
-      <div class="panel"><h3>Plan shares by wave, against the requirement</h3><p class="note">Share planning to start trades training, with 95% confidence intervals. Lines show the requirement you selected and the share that would meet it at the follow-through rate you set.</p><div id="b-waves"></div>
-        <div class="legend"><span><i class="m"></i>Requirement</span><span><i class="r"></i>Plan share needed at your follow-through rate</span><span><i></i>Selected weighting</span><span>○ Unweighted</span></div></div>
+      <div class="panel"><h3>Plans in each survey round, compared with the need</h3><p class="note">Each bar is the share of boys planning to start trades training. The thin line across it is a 95% confidence interval, the range likely to contain the true value. The orange dashed line marks the need you selected. The red dotted line marks the share of boys who would have to plan on the trades to meet that need at your follow-through rate. Hollow circles show the raw survey answers before adjustment. Rounds 5 and 6 recruited boys through their parents and show higher interest in the trades than rounds 1–4, which recruited boys directly.</p><div id="b-waves"></div>
+        <div class="legend"><span><i class="m"></i>New workers needed</span><span><i class="r"></i>Share planning on the trades that would meet the need</span><span><i></i>Adjusted estimate</span><span>○ Raw survey answers</span></div></div>
       <div class="two">
-        <div class="panel"><h3>Follow-through needed</h3><p class="note">The share of planners who must enter for plans alone to meet each requirement. Values above 100% mean plans cannot meet it.</p><div class="scroll" id="b-ft-table"></div></div>
-        <div class="panel"><h3>By sector</h3><p class="note">Planners split across sectors in proportion to recent net entry by young men (2019–24), at your follow-through rate. The survey does not ask which trade.</p><div id="b-sectors"></div></div>
+        <div class="panel"><h3>How many planners must follow through?</h3><p class="note">The share of boys planning on the trades who would have to enter for plans to meet each need, under each definition of the trades. Above 100% (in red), plans cannot meet the need even if every planner enters.</p><div class="scroll" id="b-ft-table"></div></div>
+        <div class="panel"><h3>Where would these new workers go?</h3><p class="note">The survey asked about the trades in general, not about a specific trade. This chart assumes new entrants spread across sectors the way young men did in 2019–24, and compares each sector with its own need.</p><div id="b-sectors"></div></div>
       </div>
-      <p class="note">Plan shares: all six waves; random effects add between-wave variance. Requirements: ACS stock-flow (Section A) and the paper's forward check, which ages today's workforce forward with historical exit rates, adds BLS growth and optionally today's unfilled openings (JOLTS), and divides by ten cohorts of 2.25 million boys.</p>
+      <p class="note"><b>About these estimates.</b> "All rounds combined" pools the six survey rounds. "Average across rounds" gives each round its own estimate and averages them, with a wider margin of error that reflects how much the rounds disagree. The 10-year needs project today's trades workforce forward: workers leave at the rates seen in 2019–24, jobs grow as the Bureau of Labor Statistics projects, and optionally today's unfilled trades job openings (from the Bureau's Job Openings and Labor Turnover Survey) are added. The result is divided by the roughly 2.25 million boys in each high school grade.</p>
     </div>
   </div>
 </section>
 
 <!-- ======================================================== C -->
 <section id="selection" data-view hidden>
-  <h2>Who plans on the trades, and what goes with it?</h2>
-  <p class="lede">Tabulations of the survey by any characteristic, within any subgroup. Shares are not causal effects, and groups overlap. Estimates from fewer than 25 respondents are not provided, and sample sizes are shown only in ranges.</p>
+  <h2>Who plans on the trades, and why?</h2>
+  <p class="lede">Besides their plans, the survey asked boys about their families, their schools, how they think AI will affect jobs, what they want from a job, how they see the trades and how much safety worries them. Parents in round 6 answered their own questions. Choose a plan or question, then a way to split the respondents, to see how answers differ between groups. You can also limit the view to one group, such as boys with a family member in the trades.</p>
+  <dl class="terms">
+    <dt>Compare plans across groups</dt><dd>Shows the share of boys with a given plan (for example, training for a trade) in each group.</dd>
+    <dt>Compare answers to any question</dt><dd>Shows how boys in different groups, for example by intended path, answered any survey question.</dd>
+    <dt>Reading the results</dt><dd>These are simple comparisons, not causes. Groups overlap; for example, boys whose parents did not attend college are also more likely to have a family member in the trades.</dd>
+  </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl"><span>Question</span><div class="seg" id="c-mode"></div></label>
+      <label class="ctl"><span>What to compare</span><div class="seg" id="c-mode"></div></label>
       <label class="ctl" for="c-out"><span id="c-out-lab">Outcome</span><select id="c-out"></select></label>
-      <label class="ctl" for="c-by"><span>Broken down by</span><select id="c-by"></select></label>
-      <label class="ctl" for="c-filter"><span>Within subgroup</span><select id="c-filter"></select></label>
-      <label class="ctl"><span>Weighting</span><div class="seg" id="c-w"></div></label>
-      <p class="note">Data cover the waves that asked each question; see the note under the chart.</p>
+      <label class="ctl" for="c-by"><span>Split respondents by</span><select id="c-by"></select></label>
+      <label class="ctl" for="c-filter"><span>Limit to</span><select id="c-filter"></select></label>
+      <label class="ctl"><span>Survey adjustment</span><div class="seg" id="c-w"></div></label>
+      <p class="note">Not every question was asked in every survey round. The note under the chart lists the rounds included.</p>
     </div>
     <div class="stack">
-      <div><div class="eyebrow" style="margin-bottom:6px">Topics</div><div class="topics" id="c-topics"></div></div>
+      <div><div class="eyebrow" style="margin-bottom:6px">Jump to a topic</div><div class="topics" id="c-topics"></div></div>
       <div class="panel"><h3 id="c-title"></h3><p class="note" id="c-sub"></p><div id="c-chart"></div><div class="scroll" id="c-table" style="margin-top:12px"></div><p class="note" id="c-waves" style="margin-top:8px"></p></div>
-      <div class="panel"><h3>Disclosure rules</h3><p class="note">These are applied when the data are built, before anything reaches this page, which holds only aggregated cells.</p>
+      <div class="panel"><h3>How respondents' privacy is protected</h3><p class="note">This page contains only summary figures, never individual answers. The figures were prepared in advance under these rules:</p>
         <ul class="note">
-          <li>A group with fewer than 25 respondents gets no estimate. The page says "not reported."</li>
-          <li>Sample sizes appear only as ranges (25–49, 50–99, 100–249, 250–499, 500+), so differences between tables cannot reveal a group of fewer than 10.</li>
-          <li>If the unreported groups in a table hold fewer than 10 respondents together, the next-smallest group is withheld too.</li>
-          <li>A subgroup filter with fewer than 25 respondents returns nothing.</li></ul></div>
+          <li>No result is shown for a group of fewer than 25 respondents; the page says "not reported" instead.</li>
+          <li>Group sizes are shown only as ranges (25–49, 50–99, 100–249, 250–499, 500+), so no one can work out the size of a very small group by subtracting one table from another.</li>
+          <li>If the unreported groups in a table add up to fewer than 10 people, one more group is withheld.</li>
+          <li>Limiting the view to a group of fewer than 25 respondents shows nothing.</li></ul></div>
     </div>
   </div>
 </section>
 
 <!-- ======================================================== D -->
 <section id="elasticity" data-view hidden>
-  <h2>How much does pay move the choice?</h2>
-  <p class="lede">In waves 3–5 each boy chose once between a union electrician job and a job that requires a bachelor's degree, with hourly wages randomly assigned. The elasticity is the percent change in the probability of choosing the degree job for a 1% rise in its wage, averaged over respondents (β(1−P) from a logit with wave effects).</p>
+  <h2>How much does pay change boys' choices?</h2>
+  <p class="lede">In three survey rounds (March to July 2026), each boy chose between two job offers: a union electrician job and a job that requires a bachelor's degree in the field he said he wanted. The hourly wages for both jobs were assigned at random. Because pay was the only thing that varied by chance, the differences in choices across wage offers show how much pay by itself matters.</p>
+  <dl class="terms">
+    <dt>Pay sensitivity (elasticity)</dt><dd>How much the chance of choosing the degree job changes when its pay rises. An elasticity of 0.77 means a 10% raise for the degree job makes boys about 7.7% more likely to choose it; for example, 60% becomes about 64.6%.</dd>
+    <dt>Even-split point</dt><dd>The degree job's pay, as a share of the electrician's, at which boys are equally likely to pick either job.</dd>
+    <dt>95% confidence interval</dt><dd>The range likely to contain the true value, given the number of respondents.</dd>
+  </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl"><span>Weighting</span><div class="seg" id="d-w"></div></label>
-      <label class="ctl" for="d-union"><span>Union electrician wage</span><input type="range" id="d-union" min="40" max="120" step="1" value="60"><span class="val" id="d-union-v"></span></label>
-      <label class="ctl" for="d-ba"><span>Degree job wage</span><input type="range" id="d-ba" min="30" max="160" step="1" value="60"><span class="val" id="d-ba-v"></span></label>
+      <label class="ctl"><span>Survey adjustment</span><div class="seg" id="d-w"></div></label>
+      <div class="eyebrow">Try a pair of job offers</div>
+      <label class="ctl" for="d-union"><span>Union electrician's hourly wage</span><input type="range" id="d-union" min="40" max="120" step="1" value="60"><span class="val" id="d-union-v"></span></label>
+      <label class="ctl" for="d-ba"><span>Degree job's hourly wage</span><input type="range" id="d-ba" min="30" max="160" step="1" value="60"><span class="val" id="d-ba-v"></span></label>
       <div class="panel out" id="d-calc"></div>
-      <label class="ctl" for="d-by"><span>Elasticity by group</span><select id="d-by"></select></label>
+      <label class="ctl" for="d-by"><span>Pay sensitivity by group</span><select id="d-by"></select></label>
     </div>
     <div class="stack">
       <div class="tiles" id="d-tiles"></div>
-      <div class="panel"><h3>The choice curve</h3><p class="note">Share choosing the degree job at each randomized wage ratio (95% CI), with the logit fit. The open marker is your calculator setting.</p><div id="d-curve"></div>
-        <div class="legend"><span><i></i>Logit fit</span><span>● Mar: union $110</span><span>▲ May–Jul: union $60</span><span>◆ May–Jul: union $110</span></div></div>
-      <div class="panel"><h3 id="d-sub-title">Elasticity by group</h3><p class="note">The paper's main specification, estimated separately in each group. Groups with fewer than 100 choices are not estimated.</p><div id="d-sub"></div></div>
+      <div class="panel"><h3>How choices change with relative pay</h3><p class="note">Each marker is the share of boys who chose the degree job at one pay ratio, with a 95% confidence interval. The horizontal axis is the degree job's wage divided by the electrician's wage, so 1.0 means equal pay. Marker shapes show which electrician wage boys were offered. The line is the fitted curve, and the orange circle is the pair of offers you set.</p><div id="d-curve"></div>
+        <div class="legend"><span><i></i>Fitted curve</span><span>● March 2026, electrician offered $110/hour</span><span>▲ May–July 2026, $60/hour</span><span>◆ May–July 2026, $110/hour</span></div></div>
+      <div class="panel"><h3 id="d-sub-title">Pay sensitivity by group</h3><p class="note">The same measure, calculated separately for each group. The orange line is the value for all boys. Groups with fewer than 100 respondents are not estimated, because the result would be too uncertain.</p><div id="d-sub"></div></div>
       <div class="two">
-        <div class="panel"><h3>Across specifications</h3><div id="d-specs"></div></div>
-        <div class="panel"><h3>Slope checks</h3><p class="note">Logit slope on the log wage ratio. Inattentive respondents would flatten the slope among the fastest third.</p><div id="d-slopes"></div></div>
+        <div class="panel"><h3>Does the answer depend on the method?</h3><p class="note">Pay sensitivity calculated in several ways: accounting for which degree job was offered, for the boy's background, and with or without the survey adjustment. The orange bars split boys by whether they rate a job that is hard to replace with AI as very important.</p><div id="d-specs"></div></div>
+        <div class="panel"><h3>Is the response consistent?</h3><p class="note">How steeply choices respond to pay, estimated separately for each survey round and for the fastest, middle and slowest thirds of survey takers. If careless respondents clicked at random, the fastest third would respond less to pay. They do not.</p><div id="d-slopes"></div></div>
       </div>
-      <div class="panel"><h3>Compared with other studies</h3><p class="note">Elasticity of the choice probability with respect to own earnings (log scale). Hollow markers were checked only in secondary sources.</p><div id="d-lit"></div></div>
+      <div class="panel"><h3>How this compares with other research</h3><p class="note">Other studies measure how students' choices of college, major or occupation respond to expected earnings. The scale is logarithmic: each gridline is roughly three times the one before. Hollow markers are values we could confirm only through papers that cite them.</p><div id="d-lit"></div></div>
     </div>
   </div>
 </section>
 </main>
-<footer class="wrap">Sources: six online survey waves of U.S. boys in grades 9–11 (Dec 2025–Oct 2026; Centiment for waves 1–4, Qualtrics for waves 5–6), analytic sample of 1,275; ACS 1-year PUMS 2015, 2019 and 2024; BLS Employment Projections 2025–35; JOLTS. The information treatments were not pre-registered and are exploratory. Built from the paper's replication files.</footer>
+<footer class="wrap"><p><b>Sources.</b> Survey: six rounds of online surveys of U.S. boys in grades 9–11, December 2025 to October 2026, run by Centiment (rounds 1–4) and Qualtrics (rounds 5–6), with 1,275 respondents after quality checks. Workforce data: U.S. Census Bureau, American Community Survey 1-year microdata for 2015, 2019 and 2024; Bureau of Labor Statistics Employment Projections, 2025–35; and the Bureau's Job Openings and Labor Turnover Survey.</p><p>These results are preliminary. Some respondents were shown information about careers before answering later questions; those comparisons were exploratory and were not registered in advance.</p></footer>
 
 <script>
 (() => {
@@ -288,6 +331,11 @@ function hbars(host, rows, o = {}) {
 }
 
 let ACS, SUR, ELA, IDX;
+const WLAB = { w_rake: "Adjusted to match U.S. families (recommended)", w_rake_full: "Also adjusted for race and grade", w_rake4: "Adjusted with finer parental-education groups", none: "Raw survey answers (no adjustment)" };
+const DEFLAB = { trades_plus: "All skilled trades (construction, repair, extraction, landscaping, welding, machining)", trades: "Construction, extraction and repair only", construction: "Construction jobs only" };
+const DEFSHORT = { trades_plus: "All trades", trades: "Constr. + repair", construction: "Construction" };
+const SPECLAB = { "Wave effects only": "Basic estimate", "Adds job-title effects": "Accounting for which degree job was offered", "Adds controls": "Also accounting for his background", "Weighted": "With the survey adjustment", "Waves 4-5, union wage varies": "Rounds where the electrician wage varied" };
+const dispName = k => k === "All trades (default)" ? "All skilled trades" : k;
 const CUBE = {};
 async function j(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
 
@@ -309,40 +357,41 @@ function aMetric(u, m) {
 }
 function renderA() {
   $("#a-growth-v").textContent = A.growth ? `${fmt(A.growth, 2)}% a year` : "None (replacement only)";
+  const yEnd = A.win.split("-")[1];
   const U = aUnits(), all = U.sec[0].d, coh = ACS.meta["cohort_" + A.win];
   const g = A.growth / 100 * all.stock_t2;
-  $("#a-tiles").innerHTML = tile("Men in the trades", kfmt(all.stock_t2), `end of window; ${fmt(all.growth_pct, 1)}% a year`) +
-    tile("Net exits a year", kfmt(all.exits), `${fmt(all.replacement_rate, 1)}% of workers`) +
-    tile("Entry needed", fmt(all.needed_pct_cohort + 100 * g / coh, 1) + "%", A.growth ? `of a male cohort, with ${fmt(A.growth, 2)}% growth` : "of a male single-year cohort", "mark") +
-    tile("Actual net entry, 16–29", fmt(all.young_pct_cohort, 1) + "%", `of a cohort of ${fmt(coh / 1e6, 2)}M men`, all.young_pct_cohort < all.needed_pct_cohort ? "bad" : "good");
+  $("#a-tiles").innerHTML = tile(`Men working in the trades, ${yEnd}`, kfmt(all.stock_t2), `${all.growth_pct < 0 ? "shrinking" : "growing"} ${fmt(Math.abs(all.growth_pct), 1)}% a year over the period`) +
+    tile("Leave the trades each year", kfmt(all.exits), `on net; ${fmt(all.replacement_rate, 1)}% of the workforce`) +
+    tile("New workers needed", fmt(all.needed_pct_cohort + 100 * g / coh, 1) + "%", (A.growth ? `including ${fmt(A.growth, 2)}% job growth; ` : "") + `of the ${fmt(coh / 1e6, 1)} million young men at each age`, "mark") +
+    tile("Young men actually entering", fmt(all.young_pct_cohort, 1) + "%", `ages 16–29, same basis; ${all.young_pct_cohort < all.needed_pct_cohort ? "below" : "above"} the need`, all.young_pct_cohort < all.needed_pct_cohort ? "bad" : "good");
   const lev = A.level, m = A.metric;
   let rows = lev === "sec" ? U.sec : lev === "fam" ? U.fam : U.occ;
   if (lev !== "sec" && A.sector !== "all") rows = rows.filter(u => u.sector === A.sector);
   rows = rows.map(u => Object.assign({}, u, aMetric(u, m)));
   if (lev !== "sec") rows.sort((a, b) => b.v - a.v);
-  const names = { needed_pct_cohort: "Entry needed each year, % of one male single-year cohort", replacement_rate: "Entry needed each year, % of the unit's workers", exits: "Entrants needed each year (men)", share_55plus_t2: "Share of employed men aged 55 or older (end year)" };
-  $("#a-chart-title").textContent = { sec: "By sector", fam: "By trade", occ: "By detailed occupation" }[lev];
-  $("#a-chart-sub").textContent = names[m] + (lev === "occ" ? ". Detailed occupations: 2019–24 only; small occupations are noisy (see table)." : ".");
-  hbars($("#a-chart"), rows.map(u => ({ label: u.label, v: u.v, v2: A.growth && m !== "share_55plus_t2" ? u.v2 : null, m: u.m, key: u.id, sel: u.id[0] === A.unit[0] && u.id[1] === A.unit[1] })),
+  const names = { needed_pct_cohort: "New workers needed each year, as a percentage of all young men of a single age. The orange tick shows how many young men actually entered.", replacement_rate: "Workers leaving each year, as a percentage of the group's workforce. The orange tick shows young men entering, on the same basis.", exits: "Number of new workers needed each year to replace those who left. The orange tick shows how many young men actually entered.", share_55plus_t2: "Share of the group's workers aged 55 or older, who will reach retirement age within about ten years." };
+  $("#a-chart-title").textContent = { sec: "By sector", fam: "By trade", occ: "By detailed job title" }[lev];
+  $("#a-chart-sub").textContent = names[m] + (lev === "occ" ? " Detailed job titles are available for 2019–24 only. Estimates for small jobs are imprecise; the table flags them." : "") + " Click a bar to see that group by age below.";
+  hbars($("#a-chart"), rows.map(u => ({ label: dispName(u.label), v: u.v, v2: A.growth && m !== "share_55plus_t2" ? u.v2 : null, m: u.m, key: u.id, sel: u.id[0] === A.unit[0] && u.id[1] === A.unit[1] })),
     { labW: lev === "sec" ? 230 : 300, vfmt: m === "exits" ? kfmt : v => fmt(v, m === "replacement_rate" ? 2 : 1), onclick: k => { A.unit = k; renderA(); } });
   // profile
   const src = A.unit[0] === "sec" ? ACS.sectors[A.unit[1]] : A.unit[0] === "fam" ? ACS.families[A.unit[1]] : ACS.occupations[A.unit[1]];
   const ud = src && src[A.win];
   if (!ud) { A.unit = ["sec", "All trades (default)"]; return renderA(); }
-  $("#a-profile-title").textContent = "Net flows by age: " + (A.unit[0] === "occ" ? src.label : A.unit[1]) + ", " + A.win.replace("-", "–");
+  $("#a-profile-title").textContent = "Where workers join and leave, by age: " + (A.unit[0] === "occ" ? src.label : dispName(A.unit[1])) + ", " + A.win.replace("-", "–");
   profile($("#a-profile"), ud.flow_by_age);
   // table
   const all3 = lev === "sec" ? U.sec : lev === "fam" ? U.fam : U.occ;
   let tr = all3.filter(u => lev === "sec" || A.sector === "all" || u.sector === A.sector);
-  const cols = [["label", "Unit"], ["stock_t2", "Workers"], ["growth_pct", "Growth %/yr"], ["exits", "Exits/yr"], ["replacement_rate", "Repl. %"], ["needed_pct_cohort", "Need % cohort"], ["young_pct_cohort", "Young entry %"], ["median_age_t2", "Median age"], ["records_t2", "ACS records"]];
+  const cols = [["label", "Group"], ["stock_t2", "Men employed"], ["growth_pct", "Growth, % a year"], ["exits", "Leaving per year"], ["replacement_rate", "Leaving, % of workers"], ["needed_pct_cohort", "Needed, % of age group"], ["young_pct_cohort", "Young men entering, % of age group"], ["median_age_t2", "Median age"], ["records_t2", "Census survey responses"]];
   if (A.sort) tr.sort((a, b) => { const k = A.sort[0], s = A.sort[1]; const va = k === "label" ? a.label : a.d[k], vb = k === "label" ? b.label : b.d[k]; return (va > vb ? 1 : va < vb ? -1 : 0) * s; });
   $("#a-table").innerHTML = `<table><thead><tr>${cols.map(c => `<th class="sort" data-k="${c[0]}">${c[1]}${A.sort && A.sort[0] === c[0] ? (A.sort[1] > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>${tr.map(u => {
     const d = u.d, small = d.records_t2 < 400;
-    return `<tr class="click${u.id[0] === A.unit[0] && u.id[1] === A.unit[1] ? " sel" : ""}" data-u='${esc(JSON.stringify(u.id))}'><td>${esc(u.label)}${small ? ' <span class="pill warn">small sample</span>' : ""}</td><td>${kfmt(d.stock_t2)}</td><td>${fmt(d.growth_pct, 1)}</td><td>${kfmt(d.exits)}</td><td>${fmt(d.replacement_rate, 2)}</td><td>${fmt(d.needed_pct_cohort, 2)}</td><td>${fmt(d.young_pct_cohort, 2)}</td><td>${fmt(d.median_age_t2, 1)}</td><td>${d.records_t2.toLocaleString()}</td></tr>`; }).join("")}</tbody></table>`;
+    return `<tr class="click${u.id[0] === A.unit[0] && u.id[1] === A.unit[1] ? " sel" : ""}" data-u='${esc(JSON.stringify(u.id))}'><td>${esc(dispName(u.label))}${small ? ' <span class="pill warn">imprecise</span>' : ""}</td><td>${kfmt(d.stock_t2)}</td><td>${fmt(d.growth_pct, 1)}</td><td>${kfmt(d.exits)}</td><td>${fmt(d.replacement_rate, 2)}</td><td>${fmt(d.needed_pct_cohort, 2)}</td><td>${fmt(d.young_pct_cohort, 2)}</td><td>${fmt(d.median_age_t2, 1)}</td><td>${d.records_t2.toLocaleString()}</td></tr>`; }).join("")}</tbody></table>`;
   $("#a-table").querySelectorAll("th.sort").forEach(th => th.onclick = () => { const k = th.dataset.k; A.sort = A.sort && A.sort[0] === k ? [k, -A.sort[1]] : [k, k === "label" ? 1 : -1]; renderA(); });
   $("#a-table").querySelectorAll("tr.click").forEach(trr => trr.onclick = () => { A.unit = JSON.parse(trr.dataset.u); renderA(); });
   const sumFam = U.fam.reduce((s, u) => s + u.d.exits, 0);
-  $("#a-table-note").innerHTML = `Workers: employed men aged 16–74 at the end of the window. Exits: net exits a year, including men aging past 74. Young entry: net entry of men aged 16–29. ACS records: unweighted sample count; rows with fewer than 400 are marked as small samples. Exits measured trade by trade include moves between trades, so the ${U.fam.length} trades sum to ${kfmt(sumFam)} exits a year, more than the ${kfmt(all.exits)} for all trades combined.`;
+  $("#a-table-note").innerHTML = `Click a column heading to sort, or a row to see it by age. "Men employed" counts working men aged 16–74 at the end of the period. "Leaving per year" counts departures net of returns and includes men who passed age 74. "Census survey responses" is the number of Census survey respondents behind each row; rows with fewer than 400 are marked as imprecise. Counted trade by trade, departures include people moving from one trade to another, so the ${U.fam.length} trades add up to ${kfmt(sumFam)} departures a year, more than the ${kfmt(all.exits)} for all trades combined.`;
 }
 function profile(host, flows) {
   host.innerHTML = "";
@@ -360,7 +409,7 @@ function profile(host, flows) {
 }
 function initA() {
   seg($("#a-win"), ACS.windows.map(w => [w, w.replace("-", "–")]), A.win, v => { A.win = v; if (v !== "2019-2024" && A.level === "occ") { A.level = "fam"; initLevel(); } renderA(); });
-  const initLevel = () => seg($("#a-level"), [["sec", "Sector"], ["fam", "Trade"], ["occ", "Detailed"]], A.level, v => { A.level = v; if (v === "occ" && A.win !== "2019-2024") { A.win = "2019-2024"; seg($("#a-win"), ACS.windows.map(w => [w, w.replace("-", "–")]), A.win, vv => { A.win = vv; if (vv !== "2019-2024" && A.level === "occ") { A.level = "fam"; initLevel(); } renderA(); }); } renderA(); });
+  const initLevel = () => seg($("#a-level"), [["sec", "Sector"], ["fam", "Trade"], ["occ", "Job title"]], A.level, v => { A.level = v; if (v === "occ" && A.win !== "2019-2024") { A.win = "2019-2024"; seg($("#a-win"), ACS.windows.map(w => [w, w.replace("-", "–")]), A.win, vv => { A.win = vv; if (vv !== "2019-2024" && A.level === "occ") { A.level = "fam"; initLevel(); } renderA(); }); } renderA(); });
   initLevel();
   $("#a-metric").onchange = e => { A.metric = e.target.value; renderA(); };
   const gr = $("#a-growth"); gr.oninput = () => { A.growth = +gr.value; renderA(); };
@@ -372,43 +421,43 @@ function initA() {
 
 /* ================================================================ B */
 const B = { weight: "w_rake", est: "pooled", def: "trades_plus", req: "2019_2024|replace", ft: 100, oth: 0 };
-const REQS = [["2019_2024|replace", "Replace exits, 2019–24"], ["2019_2024|growth", "Replace exits and BLS growth, 2019–24"], ["forward|exits_growth", "Forward check: exits and growth, 2024–34"], ["forward|exits_growth_openings", "Forward check: plus today's openings"], ["forward|net_foreign", "Forward check: net of foreign-born inflow"], ["2015_2019|replace", "Replace exits, 2015–19"]];
-const ESTS = [["pooled", "Pooled, all waves"], ["re", "Random-effects mean"], ["modeA", "Student-recruited waves"], ["modeB", "Parent-recruited waves"], ["wave1", "Dec 2025"], ["wave2", "Jan 2026"], ["wave3", "Mar 2026"], ["wave4", "May 2026"], ["wave5", "Jul 2026 (individual)"], ["wave6", "Jul–Oct 2026 (dyad)"]];
+const REQS = [["2019_2024|replace", "Replace workers who left, 2019–24"], ["2019_2024|growth", "Replace workers who left and add projected job growth"], ["forward|exits_growth", "Next 10 years: projected departures plus job growth"], ["forward|exits_growth_openings", "Next 10 years: also fill jobs open today"], ["forward|net_foreign", "Next 10 years: after counting immigrant workers"], ["2015_2019|replace", "Replace workers who left, 2015–19"]];
+const ESTS = [["pooled", "All rounds combined"], ["re", "Average across rounds"], ["modeA", "Rounds 1–4 (boys recruited directly)"], ["modeB", "Rounds 5–6 (boys recruited through a parent)"], ["wave1", "Round 1: Dec 2025"], ["wave2", "Round 2: Jan 2026"], ["wave3", "Round 3: Mar 2026"], ["wave4", "Round 4: May 2026"], ["wave5", "Round 5: Jul 2026"], ["wave6", "Round 6: Jul–Oct 2026 (with a parent)"]];
 function bReq(def, key) { const [a, b] = key.split("|"); return SUR.thresholds[def][a][b]; }
 function renderB() {
-  $("#b-ft-v").textContent = B.ft + "% of planners";
-  $("#b-oth-v").textContent = fmt(B.oth, 1) + "% of non-planners";
+  $("#b-ft-v").textContent = B.ft + "% of boys who plan on the trades";
+  $("#b-oth-v").textContent = fmt(B.oth, 1) + "% of boys with other plans";
   const sh = SUR.shares[B.weight].trades, s = sh[B.est][0], se = sh[B.est][1];
   const req = bReq(B.def, B.req), f = B.ft / 100, o = B.oth / 100;
   const entry = 100 * (s * f + (1 - s) * o), gap = entry - req;
   const coh = B.req.startsWith("forward") ? SUR.thresholds[B.def].forward.cohort : SUR.thresholds[B.def][B.req.split("|")[0]].cohort;
   const ftNeed = (req / 100 - o * (1 - s)) / s;
-  $("#b-tiles").innerHTML = tile("Plan the trades", pct(s), `${ESTS.find(e => e[0] === B.est)[1]}; 95% CI ${B.est === "re" ? pct(s - 1.96 * se) + "–" + pct(s + 1.96 * se) : lci(s, se).map(x => pct(x)).join("–")}`, "acc") +
-    tile("Implied entry", fmt(entry, 1) + "%", `of a cohort, at ${B.ft}% follow-through`) +
-    tile("Requirement", fmt(req, 1) + "%", REQS.find(r => r[0] === B.req)[1], "mark") +
-    tile(gap >= 0 ? "Surplus" : "Shortfall", (gap >= 0 ? "+" : "−") + kfmt(Math.abs(gap) / 100 * coh), `men a year (${gap >= 0 ? "+" : "−"}${fmt(Math.abs(gap), 1)} points of a ${fmt(coh / 1e6, 2)}M cohort)`, gap >= 0 ? "good" : "bad");
-  const defLab = SUR.thresholds[B.def].label.toLowerCase();
-  $("#b-read").innerHTML = ftNeed > 1 ? `With these settings, plans alone cannot meet the requirement: even if every planner entered the trades, entry would be ${fmt(100 * (s + (1 - s) * o), 1)}% of a cohort against ${fmt(req, 1)}% needed (${defLab}). Closing the gap needs boys who do not plan on the trades today.`
-    : `Plans meet the requirement only if at least <b>${fmt(100 * ftNeed, 0)}%</b> of planners follow through (${defLab}). Between 2019 and 2024, realized net entry by young men equaled ${fmt(100 * SUR.thresholds[B.def]["2019_2024"].young_entry / 100 / SUR.shares.w_rake.trades.pooled[0], 0)}% of today's weighted pooled plan share.`;
+  $("#b-tiles").innerHTML = tile("Boys planning on the trades", pct(s), `${ESTS.find(e => e[0] === B.est)[1]}; likely range ${B.est === "re" ? pct(s - 1.96 * se) + "–" + pct(s + 1.96 * se) : lci(s, se).map(x => pct(x)).join("–")}`, "acc") +
+    tile("Would enter the trades", fmt(entry, 1) + "%", `of each age group, with ${B.ft}% of planners following through`) +
+    tile("New workers needed", fmt(req, 1) + "%", "of each age group: " + REQS.find(r => r[0] === B.req)[1].charAt(0).toLowerCase() + REQS.find(r => r[0] === B.req)[1].slice(1), "mark") +
+    tile(gap >= 0 ? "Surplus" : "Shortfall", kfmt(Math.abs(gap) / 100 * coh), `${gap >= 0 ? "more" : "fewer"} young men a year than needed (${fmt(Math.abs(gap), 1)} points)`, gap >= 0 ? "good" : "bad");
+  const defLab = DEFLAB[B.def].split(" (")[0].toLowerCase();
+  $("#b-read").innerHTML = ftNeed > 1 ? `<b>What this means:</b> with these settings, boys' current plans cannot cover the need for ${defLab}. Even if every boy who plans on the trades entered, ${fmt(100 * (s + (1 - s) * o), 1)}% of each age group would enter, against ${fmt(req, 1)}% needed. Closing the gap would take boys who do not plan on the trades today.`
+    : `<b>What this means:</b> boys' plans cover the need for ${defLab} only if at least <b>${fmt(100 * ftNeed, 0)}%</b> of the boys who plan on the trades actually enter. For comparison, the number of young men who actually entered in 2019–24 equals about ${fmt(100 * SUR.thresholds[B.def]["2019_2024"].young_entry / 100 / SUR.shares.w_rake.trades.pooled[0], 0)}% of the boys in our survey who plan on the trades today.`;
   // waves chart
   const rows = [];
   ESTS.forEach(([k, l]) => { const w = SUR.shares[B.weight].trades[k], u = SUR.shares.none.trades[k], ci = k === "re" ? [w[0] - 1.96 * w[1], w[0] + 1.96 * w[1]] : lci(w[0], w[1]); rows.push({ label: l, v: 100 * w[0], lo: 100 * ci[0], hi: 100 * ci[1], u: B.weight === "none" ? null : 100 * u[0], sel: k === B.est }); });
   const needS = f > 0 ? 100 * (req / 100 - o) / (f - o) : Infinity;
-  hbars($("#b-waves"), rows, { labW: 200, refs: [{ v: req }].concat(isFinite(needS) && needS < 100 ? [{ v: needS, cls: "ref2" }] : []), vfmt: v => fmt(v, 1) + "%", tick: v => fmt(v, 0) + "%", onclick: null });
+  hbars($("#b-waves"), rows, { labW: 300, refs: [{ v: req }].concat(isFinite(needS) && needS < 100 ? [{ v: needS, cls: "ref2" }] : []), vfmt: v => fmt(v, 1) + "%", tick: v => fmt(v, 0) + "%", onclick: null });
   // follow-through table
   const defs = Object.keys(SUR.thresholds);
   const rowsT = REQS.map(([k, l]) => `<tr><td>${l}</td>${defs.map(dd => { const rq = bReq(dd, k) / 100, v = (rq - o * (1 - s)) / s; return `<td${dd === B.def ? ' style="font-weight:600"' : ""}>${v > 1 ? `<span style="color:var(--bad)">${fmt(100 * v, 0)}%</span>` : fmt(100 * v, 0) + "%"}</td>`; }).join("")}</tr>`).join("");
-  $("#b-ft-table").innerHTML = `<table><thead><tr><th>Requirement</th>${defs.map(dd => `<th>${esc(SUR.thresholds[dd].label.replace(" (default)", "").replace("Without grounds and production trades", "No grounds/prod.").replace("Construction occupations only", "Construction"))}</th>`).join("")}</tr></thead><tbody>${rowsT}</tbody></table><p class="note" style="margin-top:6px">At the plan share selected (${pct(s)}) and ${fmt(B.oth, 1)}% entry by non-planners.</p>`;
+  $("#b-ft-table").innerHTML = `<table><thead><tr><th>Need</th>${defs.map(dd => `<th>${esc(DEFSHORT[dd])}</th>`).join("")}</tr></thead><tbody>${rowsT}</tbody></table><p class="note" style="margin-top:6px">Based on ${pct(s)} of boys planning on the trades, with ${fmt(B.oth, 1)}% of other boys entering anyway. "Constr. + repair" covers construction, extraction and repair jobs only.</p>`;
   // sectors
   const sec = Object.entries(ACS.sectors).slice(1), ytot = sec.reduce((a, [, v]) => a + v["2019-2024"].young_entry, 0);
   const sr = sec.map(([k, v]) => { const d = v["2019-2024"], share = d.young_entry / ytot; return { label: k, v: entry * share, m: d.needed_pct_cohort }; });
   hbars($("#b-sectors"), sr, { labW: 170, vfmt: v => fmt(v, 1) + "%", padR: 48 });
-  $("#b-sectors").insertAdjacentHTML("beforeend", `<div class="legend"><span><i></i>Implied entry, % of a cohort</span><span><i class="m"></i>Needed to replace exits, 2019–24</span></div>`);
+  $("#b-sectors").insertAdjacentHTML("beforeend", `<div class="legend"><span><i></i>Would enter, % of each age group</span><span><i class="m"></i>Needed to replace workers who left, 2019–24</span></div>`);
 }
 function initB() {
-  options($("#b-weight"), Object.entries(SUR.weights).map(([k, v]) => [k, v]), B.weight);
+  options($("#b-weight"), Object.keys(SUR.weights).map(k => [k, WLAB[k]]), B.weight);
   options($("#b-est"), ESTS, B.est);
-  options($("#b-def"), Object.entries(SUR.thresholds).map(([k, v]) => [k, v.label]), B.def);
+  options($("#b-def"), Object.keys(SUR.thresholds).map(k => [k, DEFLAB[k]]), B.def);
   options($("#b-req"), REQS, B.req);
   $("#b-weight").onchange = e => { B.weight = e.target.value; renderB(); };
   $("#b-est").onchange = e => { B.est = e.target.value; renderB(); };
@@ -430,12 +479,12 @@ function cSync() {
     if (!IDX.outcomes[C.out] || !IDX.outcomes[C.out].path) C.out = "o_trades";
     options($("#c-out"), Object.entries(pathOuts).map(([k, v]) => [k, v.label]), C.out);
     options($("#c-by"), cGroups(IDX.characteristics, TOPICS_CHAR), C.by);
-    $("#c-out-lab").textContent = "Outcome";
+    $("#c-out-lab").textContent = "Plan or outcome";
   } else {
     if (!IDX.core.includes(C.by)) C.by = "intent6";
     options($("#c-out"), cGroups(IDX.outcomes, TOPICS_OUT), C.out);
     options($("#c-by"), IDX.core.map(k => [k, IDX.characteristics[k].label]), C.by);
-    $("#c-out-lab").textContent = "Survey item";
+    $("#c-out-lab").textContent = "Survey question";
   }
   const topics = C.mode === "path" ? TOPICS_CHAR : TOPICS_OUT;
   const curTopic = C.mode === "path" ? IDX.characteristics[C.by].topic : IDX.outcomes[C.out].topic;
@@ -451,22 +500,23 @@ async function renderC() {
   const host = $("#c-chart"); const key = `${C.out}|${C.by}`;
   const o = IDX.outcomes[C.out], ch = IDX.characteristics[C.by], f = IDX.filters.find(x => x.key === C.filter);
   $("#c-title").textContent = (o.kind === "m" ? o.label : o.label) + ", by " + ch.label.charAt(0).toLowerCase() + ch.label.slice(1);
-  $("#c-sub").textContent = (f.key === "all" ? "All respondents" : "Within: " + f.label) + " · " + (C.w === "w" ? "weighted (main weight)" : "unweighted") + " · " + (o.kind === "m" ? "mean with 95% CI" : "percent with 95% CI");
+  $("#c-sub").textContent = (f.key === "all" ? "All respondents" : "Limited to: " + f.label) + " · " + (C.w === "w" ? "adjusted to match U.S. families" : "raw survey answers") + " · " + (o.kind === "m" ? "average answer" : "percent of respondents") + ", with a 95% confidence interval (the range likely to contain the true value). The orange line is the figure for everyone in view.";
   if (!CUBE[C.filter]) { host.innerHTML = '<p class="loading">Loading…</p>'; try { CUBE[C.filter] = await j(`data/cube/${C.filter}.json`); } catch (e) { CUBE[C.filter] = null; } }
   const cube = CUBE[C.filter];
   const r = cube && cube[C.w] && cube[C.w][key];
   const both = o.waves.filter(w => ch.waves.includes(w));
-  $("#c-waves").textContent = `Asked in waves ${o.waves.join(", ")} (outcome) and ${ch.waves.join(", ")} (characteristic). Waves: 1 Dec 2025, 2 Jan 2026, 3 Mar 2026, 4 May 2026, 5 Jul 2026, 6 Jul–Oct 2026 parent-son pairs.` + (both.length === 0 ? " These two questions were never asked in the same wave." : "") + (o.note ? " " + o.note : "") + (ch.note && ch.note !== o.note ? " " + ch.note : "");
-  if (!r) { host.innerHTML = `<p class="note">Not reported: fewer than 25 respondents answered both questions ${f.key === "all" ? "" : "in this subgroup"}.</p>`; $("#c-table").innerHTML = ""; return; }
+  const rr = a => a.length === 6 ? "all six rounds" : (a.length === 1 ? "round " : "rounds ") + a.join(", ");
+  $("#c-waves").textContent = `This question was asked in ${rr(o.waves)}; the way respondents are split is available in ${rr(ch.waves)}. Survey rounds: 1 Dec 2025, 2 Jan 2026, 3 Mar 2026, 4 May 2026, 5 Jul 2026, 6 Jul–Oct 2026 (sons and a parent surveyed together).` + (both.length === 0 ? " These two questions were never asked in the same round." : "") + (o.note ? " " + o.note : "") + (ch.note && ch.note !== o.note ? " " + ch.note : "");
+  if (!r) { host.innerHTML = `<p class="note">Not reported: fewer than 25 respondents answered both questions${f.key === "all" ? "" : " in this group"}.</p>`; $("#c-table").innerHTML = ""; return; }
   const scale = o.kind === "p" ? 100 : 1, unit = o.kind === "p" ? "%" : "";
   const rows = ch.cats.map(([, lab], i) => { const c = r.c[i]; return c ? { label: lab, v: c[0] * scale, lo: c[1] * scale, hi: c[2] * scale } : { label: lab, sup: true }; });
   hbars(host, rows, { labW: 240, refs: r.t ? [{ v: r.t[0] * scale }] : [], vfmt: v => fmt(v, o.kind === "p" ? 0 : 1) + unit, tick: v => fmt(v, 0) + unit });
-  host.insertAdjacentHTML("beforeend", r.t ? `<div class="legend"><span><i class="m"></i>All in view: ${fmt(r.t[0] * scale, 1)}${unit}</span></div>` : "");
-  $("#c-table").innerHTML = `<table><thead><tr><th>${esc(ch.label)}</th><th>Estimate</th><th>95% CI</th><th>Respondents</th></tr></thead><tbody>${ch.cats.map(([, lab], i) => { const c = r.c[i]; return c ? `<tr><td>${esc(lab)}</td><td>${fmt(c[0] * scale, 1)}${unit}</td><td>${fmt(c[1] * scale, 1)}–${fmt(c[2] * scale, 1)}</td><td>${BANDS[c[3]]}</td></tr>` : `<tr><td>${esc(lab)}</td><td class="sup" colspan="3">Not reported: fewer than 25 respondents</td></tr>`; }).join("")}${r.t ? `<tr><td><b>All in view</b></td><td><b>${fmt(r.t[0] * scale, 1)}${unit}</b></td><td>${fmt(r.t[1] * scale, 1)}–${fmt(r.t[2] * scale, 1)}</td><td>${BANDS[r.t[3]]}</td></tr>` : ""}</tbody></table>`;
+  host.insertAdjacentHTML("beforeend", r.t ? `<div class="legend"><span><i class="m"></i>Everyone in view: ${fmt(r.t[0] * scale, 1)}${unit}</span></div>` : "");
+  $("#c-table").innerHTML = `<table><thead><tr><th>${esc(ch.label)}</th><th>Result</th><th>Likely range</th><th>Respondents</th></tr></thead><tbody>${ch.cats.map(([, lab], i) => { const c = r.c[i]; return c ? `<tr><td>${esc(lab)}</td><td>${fmt(c[0] * scale, 1)}${unit}</td><td>${fmt(c[1] * scale, 1)}–${fmt(c[2] * scale, 1)}</td><td>${BANDS[c[3]]}</td></tr>` : `<tr><td>${esc(lab)}</td><td class="sup" colspan="3">Not reported: fewer than 25 respondents</td></tr>`; }).join("")}${r.t ? `<tr><td><b>Everyone in view</b></td><td><b>${fmt(r.t[0] * scale, 1)}${unit}</b></td><td>${fmt(r.t[1] * scale, 1)}–${fmt(r.t[2] * scale, 1)}</td><td>${BANDS[r.t[3]]}</td></tr>` : ""}</tbody></table>`;
 }
 function initC() {
-  seg($("#c-mode"), [["path", "What goes with a plan"], ["item", "How groups answer"]], C.mode, v => { C.mode = v; if (v === "item") { C.out = "vi_aiproof"; C.by = "intent6"; } else { C.out = "o_trades"; C.by = "pared4"; } cSync(); renderC(); });
-  seg($("#c-w"), [["w", "Weighted"], ["u", "Unweighted"]], C.w, v => { C.w = v; renderC(); });
+  seg($("#c-mode"), [["path", "Plans across groups"], ["item", "Answers to any question"]], C.mode, v => { C.mode = v; if (v === "item") { C.out = "vi_aiproof"; C.by = "intent6"; } else { C.out = "o_trades"; C.by = "pared4"; } cSync(); renderC(); });
+  seg($("#c-w"), [["w", "Adjusted"], ["u", "Raw"]], C.w, v => { C.w = v; renderC(); });
   options($("#c-filter"), IDX.filters.filter(fl => fl.band > 0).map(fl => [fl.key, fl.label]), C.filter);
   $("#c-out").onchange = e => { C.out = e.target.value; cSync(); renderC(); };
   $("#c-by").onchange = e => { C.by = e.target.value; cSync(); renderC(); };
@@ -480,20 +530,20 @@ function renderD() {
   const M = ELA.main[D.w];
   $("#d-union-v").textContent = `$${D.union} an hour`; $("#d-ba-v").textContent = `$${D.ba} an hour`;
   const ratio = D.ba / D.union, p = 1 / (1 + Math.exp(-(M.curve.a + M.curve.b * Math.log(ratio))));
-  $("#d-calc").innerHTML = `Wage ratio <b>${fmt(ratio, 2)}</b><br>P(choose degree job) <b>${pct(p, 0)}</b><br>Elasticity at this point <b>${fmt(M.curve.b * (1 - p), 2)}</b><br><span class="note">Pooled logit without wave effects. Randomized ratios ran from 0.58 to 1.42; values outside that range are extrapolations.</span>`;
-  $("#d-tiles").innerHTML = tile("Elasticity", fmt(M.elast, 2), `95% CI ${fmt(M.lo, 2)}–${fmt(M.hi, 2)}`, "acc") +
-    tile("Choose degree job at equal pay", pct(M.parity, 0), "pooled logit") +
-    tile("Indifference ratio", fmt(M.indiff[0], 2), `degree wage / union wage (SE ${fmt(M.indiff[1], 2)})`) +
-    tile("Chose the union job", pct(ELA.union_share[D.w], 1), D.w === "w" ? "weighted" : "unweighted", "mark");
+  $("#d-calc").innerHTML = `Degree pay ÷ electrician pay <b>${fmt(ratio, 2)}</b><br>Chance of choosing the degree job <b>${pct(p, 0)}</b><br>Pay sensitivity at this point <b>${fmt(M.curve.b * (1 - p), 2)}</b><br><span class="note">In the survey, the degree job paid between 58% and 142% of the electrician's wage. Outside that range the curve is an extrapolation.</span>`;
+  $("#d-tiles").innerHTML = tile("Pay sensitivity", fmt(M.elast, 2), `likely range ${fmt(M.lo, 2)}–${fmt(M.hi, 2)}`, "acc") +
+    tile("Pick the degree job at equal pay", pct(M.parity, 0), "when both jobs offer the same wage") +
+    tile("Even-split point", pct(M.indiff[0], 0), "degree job's pay as a share of the electrician's, where boys split 50/50") +
+    tile("Chose the electrician job", pct(ELA.union_share[D.w], 1), "across all wage offers" + (D.w === "w" ? ", adjusted" : ", raw answers"), "mark");
   curve($("#d-curve"), M, ratio, p);
   const sb = ELA.subgroups[D.by];
-  $("#d-sub-title").textContent = "Elasticity by " + sb.label.charAt(0).toLowerCase() + sb.label.slice(1);
+  $("#d-sub-title").textContent = "Pay sensitivity by " + sb.label.charAt(0).toLowerCase() + sb.label.slice(1);
   const rows = sb.rows.map(r => r[D.w] ? { label: `${r.cat} (${BANDS[r.band]})`, v: r[D.w].elast, lo: Math.max(0, r[D.w].lo), hi: r[D.w].hi } : { label: `${r.cat}${r.band ? ` (${BANDS[r.band]})` : ""}`, sup: true });
   hbars($("#d-sub"), rows, { labW: 260, refs: [{ v: M.elast }], vfmt: v => fmt(v, 2) });
-  $("#d-sub").querySelectorAll("svg text").forEach(t => { if (t.textContent === "not reported: fewer than 25") t.textContent = "not estimated: fewer than 100 choices"; });
-  $("#d-sub").insertAdjacentHTML("beforeend", `<div class="legend"><span><i class="m"></i>All respondents: ${fmt(M.elast, 2)}</span><span>Lower CI bounds are cut at zero for display.</span></div>`);
-  hbars($("#d-specs"), ELA.specs.map(s => ({ label: s.label, v: s.e, lo: s.lo, hi: s.hi })).concat(ELA.aiproof.map(s => ({ label: s.label, v: s.e, lo: s.lo, hi: s.hi, cls: "bar2" }))), { labW: 190, vfmt: v => fmt(v, 2), padR: 40 });
-  hbars($("#d-slopes"), ELA.slopes.by_wave.concat(ELA.slopes.by_speed).map(s => ({ label: s.label, v: s.b, lo: Math.max(0, s.b - 1.96 * s.se), hi: s.b + 1.96 * s.se })), { labW: 120, vfmt: v => fmt(v, 2), padR: 40 });
+  $("#d-sub").querySelectorAll("svg text").forEach(t => { if (t.textContent === "not reported: fewer than 25") t.textContent = "not estimated: fewer than 100 respondents"; });
+  $("#d-sub").insertAdjacentHTML("beforeend", `<div class="legend"><span><i class="m"></i>All boys: ${fmt(M.elast, 2)}</span><span>Ranges that extend below zero are cut off at zero.</span></div>`);
+  hbars($("#d-specs"), ELA.specs.map(s => ({ label: SPECLAB[s.label] || s.label, v: s.e, lo: s.lo, hi: s.hi })).concat(ELA.aiproof.map(s => ({ label: s.label.replace("AI-proof job not very important", "AI-proof job less important").replace("AI-proof job very important", "AI-proof job very important"), v: s.e, lo: s.lo, hi: s.hi, cls: "bar2" }))), { labW: 190, vfmt: v => fmt(v, 2), padR: 40 });
+  hbars($("#d-slopes"), ELA.slopes.by_wave.map(s => Object.assign({}, s, { label: "Round " + { "Mar 2026": 3, "May 2026": 4, "Jul 2026": 5 }[s.label] + ": " + s.label })).concat(ELA.slopes.by_speed.map(s => Object.assign({}, s, { label: s.label.replace("third", "third of survey takers") }))).map(s => ({ label: s.label, v: s.b, lo: Math.max(0, s.b - 1.96 * s.se), hi: s.b + 1.96 * s.se })), { labW: 120, vfmt: v => fmt(v, 2), padR: 40 });
   lit($("#d-lit"));
 }
 function curve(host, M, ratio, p) {
@@ -521,7 +571,7 @@ function curve(host, M, ratio, p) {
 }
 function lit(host) {
   host.innerHTML = "";
-  const rows = [{ label: "This study", e: ELA.main.u.elast, lo: ELA.main.u.lo, hi: ELA.main.u.hi, me: 1 }, { label: "This study, weighted", e: ELA.main.w.elast, lo: ELA.main.w.lo, hi: ELA.main.w.hi, me: 1 }].concat(ELA.literature);
+  const rows = [{ label: "This study (raw answers)", e: ELA.main.u.elast, lo: ELA.main.u.lo, hi: ELA.main.u.hi, me: 1 }, { label: "This study (adjusted)", e: ELA.main.w.elast, lo: ELA.main.w.lo, hi: ELA.main.w.hi, me: 1 }].concat(ELA.literature);
   const W = host.clientWidth || 700, narrow = W < 640, labW = narrow ? 0 : Math.min(330, W * 0.5), rh = narrow ? 40 : 26, top = 22, H = top + rows.length * rh + 10;
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "elasticity comparison" }, host);
   const lx0 = Math.log10(0.03), lx1 = Math.log10(20), x0 = narrow ? 10 : labW + 10, x1 = W - 16, sx = v => x0 + (x1 - x0) * (Math.log10(v) - lx0) / (lx1 - lx0);
@@ -537,7 +587,7 @@ function lit(host) {
   });
 }
 function initD() {
-  seg($("#d-w"), [["u", "Unweighted"], ["w", "Weighted"]], D.w, v => { D.w = v; renderD(); });
+  seg($("#d-w"), [["u", "Raw"], ["w", "Adjusted"]], D.w, v => { D.w = v; renderD(); });
   $("#d-union").oninput = e => { D.union = +e.target.value; renderD(); };
   $("#d-ba").oninput = e => { D.ba = +e.target.value; renderD(); };
   options($("#d-by"), Object.entries(ELA.subgroups).map(([k, v]) => [k, v.label]), D.by);
