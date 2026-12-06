@@ -358,7 +358,8 @@ function aMetric(u, m) {
 }
 function renderA() {
   $("#a-growth-v").textContent = A.growth ? `${fmt(A.growth, 2)}% a year${Math.abs(A.growth - 100 * ACS.meta.bls_growth_annual) < 0.03 ? " (government projection)" : ""}` : "None (replacement only)";
-  $("#a-leg-growth").hidden = !A.growth || A.metric === "share_55plus_t2";
+  $("#a-leg-growth").hidden = A.metric === "share_55plus_t2";
+  $("#a-leg-growth").innerHTML = `<i class="s"></i>Needed including job growth (${A.growth ? "adjust the job-growth slider" : "move the job-growth slider to view"})`;
   const yEnd = A.win.split("-")[1];
   const U = aUnits(), all = U.sec[0].d, coh = ACS.meta["cohort_" + A.win];
   const g = A.growth / 100 * all.stock_t2;
