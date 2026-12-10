@@ -62,6 +62,20 @@ select { font: inherit; font-size: 14px; padding: 7px 8px; border: 1px solid var
 .seg button { flex: 1; font: inherit; font-size: 13px; padding: 6px 4px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--rule); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.seg.adj button { line-height: 1.25; padding: 7px 4px; }
+.ctl > span.adj-note { font-family: var(--f-body); font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); }
+table.cmp th { white-space: normal; vertical-align: bottom; line-height: 1.3; }
+table.cmp th.on, table.cmp td.on { background: var(--accent-soft); color: var(--ink); }
+table.cmp td.on { font-weight: 600; }
+@media (max-width: 600px) {
+  table.cmp thead { display: none; }
+  table.cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); padding-block: 6px; }
+  table.cmp td { border: 0; padding: 3px 6px; text-align: left; white-space: normal; }
+  table.cmp td:first-child { grid-column: 1 / -1; font-weight: 500; }
+  table.cmp td[data-l]::before { content: attr(data-l); display: block; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  table.cmp tr.grp { display: block; border-bottom: 0; }
+}
+table.cmp tr.grp td { font-family: var(--f-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: 14px; }
 .val { font-family: var(--f-mono); font-size: 13px; color: var(--ink); }
 .stack { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; min-width: 0; }
@@ -135,7 +149,7 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
     <a href="#selection"><span class="tag">Section C</span><b>Who plans on the trades</b><span>How plans differ by family background, school, views on AI, job priorities, perceptions of the trades and safety concerns.</span></a>
     <a href="#elasticity"><span class="tag">Section D</span><b>Response to pay</b><span>How much a higher wage changes a boy's choice between a union electrician job and a job that requires a college degree.</span></a>
   </div>
-  <p class="about"><b>About the survey.</b> Between December 2025 and October 2026 we surveyed 1,275 boys in grades 9–11 across the United States, in six rounds run through two online survey companies. Online survey panels are not perfectly random samples. Unless you choose otherwise, survey results are adjusted ("weighted") so that respondents match all U.S. boys aged 14–17 in their parents' education and their region of the country. You can switch the adjustment off to see the raw answers. Even after the adjustment, respondents differ somewhat from the national population in race, ethnicity and grade, so treat the exact levels as approximate.</p>
+  <p class="about"><b>About the survey.</b> Between December 2025 and October 2026 we surveyed 1,275 boys in grades 9–11 across the United States, in six rounds run through two online survey companies. Online survey panels are not perfectly random samples, so the survey sections offer three versions of every result. The default adjusts ("weights") the answers so that respondents match all U.S. boys aged 14–17 in their parents' education and their region of the country. A second version also balances race, ethnicity and grade. The third shows the raw answers. The choice you make in one section carries over to the others, and <a href="#shortfall">Section B</a> compares the three side by side. Even after adjustment, respondents differ somewhat from the national population, so treat the exact levels as approximate.</p>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
   <a href="#replacement"><b>A</b>Replacement needs</a>
@@ -194,7 +208,7 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
   </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl" for="b-weight"><span>Survey adjustment</span><select id="b-weight"></select></label>
+      <label class="ctl"><span>Survey adjustment</span><div class="seg adj" id="b-weight"></div><span class="adj-note"></span></label>
       <label class="ctl" for="b-est"><span>Which survey estimate</span><select id="b-est"></select></label>
       <label class="ctl" for="b-def"><span>Which jobs count as trades</span><select id="b-def"></select></label>
       <label class="ctl" for="b-req"><span>Compare against</span><select id="b-req"></select></label>
@@ -210,6 +224,7 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
         <div class="panel"><h3>How many planners must follow through?</h3><p class="note">The share of boys planning on the trades who would have to enter for plans to meet each need, under each definition of the trades. Above 100% (in red), plans cannot meet the need even if every planner enters.</p><div class="scroll" id="b-ft-table"></div></div>
         <div class="panel"><h3>Where would these new workers go?</h3><p class="note">The survey asked about the trades in general, not about a specific trade. This chart assumes new entrants spread across sectors the way young men did in 2019–24, and compares each sector with its own need.</p><div id="b-sectors"></div></div>
       </div>
+      <div class="panel" id="b-compare"><h3>How much does the survey adjustment matter?</h3><p class="note">The main results under each of the three versions. The highlighted column is the one you have selected. Most differences are a point or two, within the margins of error. The bachelor's share moves most: the raw answers include too many boys whose parents went to college, and those boys more often plan a degree.</p><div class="scroll" id="b-cmp"></div><p class="note" style="margin-top:8px">Raw answers: the responses as collected. Education and region: respondents reweighted to match every combination of parents' education (no bachelor's, bachelor's, graduate degree) and region in Census data for U.S. boys aged 14–17. Also race and grade: additionally balances race and ethnicity and grade, one characteristic at a time. That spreads the weights further, so its results are less precise, as the equivalent sample size shows. No version makes the sample fully match the national population.</p></div>
       <p class="note"><b>About these estimates.</b> "All rounds combined" pools the six survey rounds. "Average across rounds" gives each round its own estimate and averages them, with a wider margin of error that reflects how much the rounds disagree. The 10-year needs project today's trades workforce forward: workers leave at the rates seen in 2019–24, jobs grow as the Bureau of Labor Statistics projects, and optionally today's unfilled trades job openings (from the Bureau's Job Openings and Labor Turnover Survey) are added. The result is divided by the roughly 2.25 million boys in each high school grade.</p>
     </div>
   </div>
@@ -230,7 +245,7 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
       <label class="ctl" for="c-out"><span id="c-out-lab">Outcome</span><select id="c-out"></select></label>
       <label class="ctl" for="c-by"><span>Split respondents by</span><select id="c-by"></select></label>
       <label class="ctl" for="c-filter"><span>Limit to</span><select id="c-filter"></select></label>
-      <label class="ctl"><span>Survey adjustment</span><div class="seg" id="c-w"></div></label>
+      <label class="ctl"><span>Survey adjustment</span><div class="seg adj" id="c-w"></div><span class="adj-note"></span></label>
       <p class="note">Not every question was asked in every survey round. The note under the chart lists the rounds included.</p>
     </div>
     <div class="stack">
@@ -257,7 +272,7 @@ footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); color: var
   </dl>
   <div class="grid" style="margin-top:16px">
     <div class="rail">
-      <label class="ctl"><span>Survey adjustment</span><div class="seg" id="d-w"></div></label>
+      <label class="ctl"><span>Survey adjustment</span><div class="seg adj" id="d-w"></div><span class="adj-note"></span></label>
       <div class="eyebrow">Try a pair of job offers</div>
       <label class="ctl" for="d-union"><span>Union electrician's hourly wage</span><input type="range" id="d-union" min="40" max="120" step="1" value="60"><span class="val" id="d-union-v"></span></label>
       <label class="ctl" for="d-ba"><span>Degree job's hourly wage</span><input type="range" id="d-ba" min="30" max="160" step="1" value="60"><span class="val" id="d-ba-v"></span></label>
@@ -334,10 +349,20 @@ function hbars(host, rows, o = {}) {
 }
 
 let ACS, SUR, ELA, IDX;
-const WLAB = { w_rake: "Adjusted to match U.S. families (recommended)", w_rake_full: "Also adjusted for race and grade", w_rake4: "Adjusted with finer parental-education groups", none: "Raw survey answers (no adjustment)" };
 const DEFLAB = { trades_plus: "All skilled trades (construction, repair, extraction, landscaping, welding, machining)", trades: "Construction, extraction and repair only", construction: "Construction jobs only" };
 const DEFSHORT = { trades_plus: "All trades", trades: "Constr. + repair", construction: "Construction" };
 const SPECLAB = { "Wave effects only": "Basic estimate", "Adds job-title effects": "Accounting for which degree job was offered", "Adds controls": "Also accounting for his background", "Weighted": "With the survey adjustment", "Waves 4-5, union wage varies": "Rounds where the electrician wage varied" };
+const ADJ_OPTS = [["u", "Raw answers"], ["w", "Education & region"], ["f", "+ Race & grade"]];
+const ADJ_NOTE = { w: "Matches U.S. boys on parents' education and region (used throughout this site).", f: "Also balances race, ethnicity and grade. Less precise.", u: "No adjustment: answers as collected." };
+const ADJ_WVAR = { w: "w_rake", f: "w_rake_full", u: "none" };
+let ADJ = "w";
+try { const v = localStorage.getItem("tpe-adj"); if (v && ADJ_WVAR[v]) ADJ = v; } catch (e) { /* storage unavailable */ }
+function adjSync() { document.querySelectorAll(".seg.adj").forEach(el => { [...el.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ADJ)); const n = el.parentElement.querySelector(".adj-note"); if (n) n.textContent = ADJ_NOTE[ADJ]; }); }
+function adjInit(el) {
+  el.innerHTML = ""; el.setAttribute("role", "group");
+  ADJ_OPTS.forEach(([v, l]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = l; b.onclick = () => { ADJ = v; try { localStorage.setItem("tpe-adj", v); } catch (e) { /* ignore */ } adjSync(); renderB(); renderC(); renderD(); }; el.appendChild(b); });
+  adjSync();
+}
 const dispName = k => k === "All trades (default)" ? "All skilled trades" : k;
 const CUBE = {};
 async function j(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
@@ -425,14 +450,14 @@ function initA() {
 }
 
 /* ================================================================ B */
-const B = { weight: "w_rake", est: "pooled", def: "trades_plus", req: "2019_2024|replace", ft: 100, oth: 0 };
+const B = { est: "pooled", def: "trades_plus", req: "2019_2024|replace", ft: 100, oth: 0 };
 const REQS = [["2019_2024|replace", "Replace workers who left, 2019–24"], ["2019_2024|growth", "Replace workers who left and add projected job growth"], ["forward|exits_growth", "Next 10 years: projected departures plus job growth"], ["forward|exits_growth_openings", "Next 10 years: also fill jobs open today"], ["forward|net_foreign", "Next 10 years: after counting immigrant workers"], ["2015_2019|replace", "Replace workers who left, 2015–19"]];
 const ESTS = [["pooled", "All rounds combined"], ["re", "Average across rounds"], ["modeA", "Rounds 1–4 (boys recruited directly)"], ["modeB", "Rounds 5–6 (boys recruited through a parent)"], ["wave1", "Round 1: Dec 2025"], ["wave2", "Round 2: Jan 2026"], ["wave3", "Round 3: Mar 2026"], ["wave4", "Round 4: May 2026"], ["wave5", "Round 5: Jul 2026"], ["wave6", "Round 6: Jul–Oct 2026 (with a parent)"]];
 function bReq(def, key) { const [a, b] = key.split("|"); return SUR.thresholds[def][a][b]; }
 function renderB() {
   $("#b-ft-v").textContent = B.ft + "% of boys who plan on the trades";
   $("#b-oth-v").textContent = fmt(B.oth, 1) + "% of boys with other plans";
-  const sh = SUR.shares[B.weight].trades, s = sh[B.est][0], se = sh[B.est][1];
+  const sh = SUR.shares[ADJ_WVAR[ADJ]].trades, s = sh[B.est][0], se = sh[B.est][1];
   const req = bReq(B.def, B.req), f = B.ft / 100, o = B.oth / 100;
   const entry = 100 * (s * f + (1 - s) * o), gap = entry - req;
   const coh = B.req.startsWith("forward") ? SUR.thresholds[B.def].forward.cohort : SUR.thresholds[B.def][B.req.split("|")[0]].cohort;
@@ -446,7 +471,7 @@ function renderB() {
     : `<b>What this means:</b> boys' plans cover the need for ${defLab} only if at least <b>${fmt(100 * ftNeed, 0)}%</b> of the boys who plan on the trades actually enter. For comparison, the number of young men who actually entered in 2019–24 equals about ${fmt(100 * SUR.thresholds[B.def]["2019_2024"].young_entry / 100 / SUR.shares.w_rake.trades.pooled[0], 0)}% of the boys in our survey who plan on the trades today.`;
   // waves chart
   const rows = [];
-  ESTS.forEach(([k, l]) => { const w = SUR.shares[B.weight].trades[k], u = SUR.shares.none.trades[k], ci = k === "re" ? [w[0] - 1.96 * w[1], w[0] + 1.96 * w[1]] : lci(w[0], w[1]); rows.push({ label: l, v: 100 * w[0], lo: 100 * ci[0], hi: 100 * ci[1], u: B.weight === "none" ? null : 100 * u[0], sel: k === B.est }); });
+  ESTS.forEach(([k, l]) => { const w = SUR.shares[ADJ_WVAR[ADJ]].trades[k], u = SUR.shares.none.trades[k], ci = k === "re" ? [w[0] - 1.96 * w[1], w[0] + 1.96 * w[1]] : lci(w[0], w[1]); rows.push({ label: l, v: 100 * w[0], lo: 100 * ci[0], hi: 100 * ci[1], u: ADJ === "u" ? null : 100 * u[0], sel: k === B.est }); });
   const needS = f > 0 ? 100 * (req / 100 - o) / (f - o) : Infinity;
   hbars($("#b-waves"), rows, { labW: 300, refs: [{ v: req }].concat(isFinite(needS) && needS < 100 ? [{ v: needS, cls: "ref2" }] : []), vfmt: v => fmt(v, 1) + "%", tick: v => fmt(v, 0) + "%", onclick: null });
   // follow-through table
@@ -457,14 +482,37 @@ function renderB() {
   const sec = Object.entries(ACS.sectors).slice(1), ytot = sec.reduce((a, [, v]) => a + v["2019-2024"].young_entry, 0);
   const sr = sec.map(([k, v]) => { const d = v["2019-2024"], share = d.young_entry / ytot; return { label: k, v: entry * share, m: d.needed_pct_cohort }; });
   hbars($("#b-sectors"), sr, { labW: 170, vfmt: v => fmt(v, 1) + "%", padR: 48 });
+  compareTable();
   $("#b-sectors").insertAdjacentHTML("beforeend", `<div class="legend"><span><i></i>Would enter, % of each age group</span><span><i class="m"></i>Needed to replace workers who left, 2019–24</span></div>`);
 }
+function compareTable() {
+  const cols = ["u", "w", "f"], heads = { u: "Raw answers", w: "Education & region <span class=\"pill\">used on this site</span>", f: "Also race & grade <span class=\"pill\">earlier version</span>" };
+  const T = k => SUR.shares[ADJ_WVAR[k]].trades, BA = k => SUR.shares[ADJ_WVAR[k]].ba, need = SUR.thresholds.trades_plus["2019_2024"].replace;
+  const rng = k => { const v = [1, 2, 3, 4, 5, 6].map(i => 100 * T(k)["wave" + i][0]); return fmt(Math.min(...v), 1) + "–" + fmt(Math.max(...v), 1) + "%"; };
+  const rows = [
+    ["grp", "Plans after high school"],
+    ["Plan to train for a skilled trade", k => pct(T(k).pooled[0])],
+    ["Same, average across survey rounds", k => pct(T(k).re[0])],
+    ["Plan a bachelor's degree", k => pct(BA(k).pooled[0])],
+    ["Trades plans: recruited directly / through a parent", k => pct(T(k).modeA[0]) + " / " + pct(T(k).modeB[0])],
+    ["Trades plans: range across survey rounds", rng],
+    ["grp", "Against the need for new workers"],
+    ["Planners who must enter to replace workers who left (2019–24)", k => fmt(100 * (need / 100) / T(k).pooled[0], 0) + "%"],
+    ["grp", "Views and choices"],
+    ["Rate a job hard to replace with AI very important (rounds 4–6)", k => pct(SUR.compare[k].aiproof)],
+    ["Pay sensitivity (elasticity)", k => fmt(ELA.main[k].elast, 2)],
+    ["Pick the degree job at equal pay", k => pct(ELA.main[k].parity, 0)],
+    ["Even-split point (degree pay as a share of electrician pay)", k => pct(ELA.main[k].indiff[0], 0)],
+    ["grp", "Precision"],
+    ["Equivalent sample size", k => SUR.compare[k].neff.toLocaleString("en-US")],
+  ];
+  $("#b-cmp").innerHTML = `<table class="cmp"><thead><tr><th>Result</th>${cols.map(k => `<th class="${k === ADJ ? "on" : ""}">${heads[k]}</th>`).join("")}</tr></thead><tbody>${rows.map(r => r[0] === "grp" ? `<tr class="grp"><td colspan="4">${r[1]}</td></tr>` : `<tr><td>${r[0]}</td>${cols.map(k => `<td class="${k === ADJ ? "on" : ""}" data-l="${{ u: "Raw", w: "Educ. & region", f: "+ Race & grade" }[k]}">${r[1](k)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
 function initB() {
-  options($("#b-weight"), Object.keys(SUR.weights).map(k => [k, WLAB[k]]), B.weight);
+  adjInit($("#b-weight"));
   options($("#b-est"), ESTS, B.est);
   options($("#b-def"), Object.keys(SUR.thresholds).map(k => [k, DEFLAB[k]]), B.def);
   options($("#b-req"), REQS, B.req);
-  $("#b-weight").onchange = e => { B.weight = e.target.value; renderB(); };
   $("#b-est").onchange = e => { B.est = e.target.value; renderB(); };
   $("#b-def").onchange = e => { B.def = e.target.value; renderB(); };
   $("#b-req").onchange = e => { B.req = e.target.value; renderB(); };
@@ -474,7 +522,7 @@ function initB() {
 }
 
 /* ================================================================ C */
-const C = { mode: "path", out: "o_trades", by: "pared4", filter: "all", w: "w", topic: "Demographics" };
+const C = { mode: "path", out: "o_trades", by: "pared4", filter: "all", topic: "Demographics" };
 const TOPICS_CHAR = ["Demographics", "Family and community", "School", "AI", "Job values", "Beliefs and stigma", "Safety", "Plans"];
 const TOPICS_OUT = ["Plans", "AI", "Job values", "Beliefs and stigma", "Reasons: degree despite trades pay", "Reasons: trades despite degree pay", "Safety", "Family and community", "School"];
 function cGroups(dict, topics, filt) { return topics.map(t => ({ group: t, items: Object.entries(dict).filter(([k, v]) => v.topic === t && (!filt || filt(k, v))).map(([k, v]) => [k, v.label]) })).filter(g => g.items.length); }
@@ -505,10 +553,10 @@ async function renderC() {
   const host = $("#c-chart"); const key = `${C.out}|${C.by}`;
   const o = IDX.outcomes[C.out], ch = IDX.characteristics[C.by], f = IDX.filters.find(x => x.key === C.filter);
   $("#c-title").textContent = (o.kind === "m" ? o.label : o.label) + ", by " + ch.label.charAt(0).toLowerCase() + ch.label.slice(1);
-  $("#c-sub").textContent = (f.key === "all" ? "All respondents" : "Limited to: " + f.label) + " · " + (C.w === "w" ? "adjusted to match U.S. families" : "raw survey answers") + " · " + (o.kind === "m" ? "average answer" : "percent of respondents") + ", with a 95% confidence interval (the range likely to contain the true value). The orange line is the figure for everyone in view.";
+  $("#c-sub").textContent = (f.key === "all" ? "All respondents" : "Limited to: " + f.label) + " · " + ({ w: "adjusted for parents' education and region", f: "adjusted for parents' education, region, race and grade", u: "raw survey answers" }[ADJ]) + " · " + (o.kind === "m" ? "average answer" : "percent of respondents") + ", with a 95% confidence interval (the range likely to contain the true value). The orange line is the figure for everyone in view.";
   if (!CUBE[C.filter]) { host.innerHTML = '<p class="loading">Loading…</p>'; try { CUBE[C.filter] = await j(`data/cube/${C.filter}.json`); } catch (e) { CUBE[C.filter] = null; } }
   const cube = CUBE[C.filter];
-  const r = cube && cube[C.w] && cube[C.w][key];
+  const r = cube && cube[ADJ] && cube[ADJ][key];
   const both = o.waves.filter(w => ch.waves.includes(w));
   const rr = a => a.length === 6 ? "all six rounds" : (a.length === 1 ? "round " : "rounds ") + a.join(", ");
   $("#c-waves").textContent = `This question was asked in ${rr(o.waves)}; the way respondents are split is available in ${rr(ch.waves)}. Survey rounds: 1 Dec 2025, 2 Jan 2026, 3 Mar 2026, 4 May 2026, 5 Jul 2026, 6 Jul–Oct 2026 (sons and a parent surveyed together).` + (both.length === 0 ? " These two questions were never asked in the same round." : "") + (o.note ? " " + o.note : "") + (ch.note && ch.note !== o.note ? " " + ch.note : "");
@@ -521,7 +569,7 @@ async function renderC() {
 }
 function initC() {
   seg($("#c-mode"), [["path", "Plans across groups"], ["item", "Answers to any question"]], C.mode, v => { C.mode = v; if (v === "item") { C.out = "vi_aiproof"; C.by = "intent6"; } else { C.out = "o_trades"; C.by = "pared4"; } cSync(); renderC(); });
-  seg($("#c-w"), [["w", "Adjusted"], ["u", "Raw"]], C.w, v => { C.w = v; renderC(); });
+  adjInit($("#c-w"));
   options($("#c-filter"), IDX.filters.filter(fl => fl.band > 0).map(fl => [fl.key, fl.label]), C.filter);
   $("#c-out").onchange = e => { C.out = e.target.value; cSync(); renderC(); };
   $("#c-by").onchange = e => { C.by = e.target.value; cSync(); renderC(); };
@@ -530,20 +578,20 @@ function initC() {
 }
 
 /* ================================================================ D */
-const D = { w: "u", union: 60, ba: 60, by: "pared4" };
+const D = { union: 60, ba: 60, by: "pared4" };
 function renderD() {
-  const M = ELA.main[D.w];
+  const M = ELA.main[ADJ];
   $("#d-union-v").textContent = `$${D.union} an hour`; $("#d-ba-v").textContent = `$${D.ba} an hour`;
   const ratio = D.ba / D.union, p = 1 / (1 + Math.exp(-(M.curve.a + M.curve.b * Math.log(ratio))));
   $("#d-calc").innerHTML = `Degree pay ÷ electrician pay <b>${fmt(ratio, 2)}</b><br>Chance of choosing the degree job <b>${pct(p, 0)}</b><br>Pay sensitivity at this point <b>${fmt(M.curve.b * (1 - p), 2)}</b><br><span class="note">In the survey, the degree job paid between 58% and 142% of the electrician's wage. Outside that range the curve is an extrapolation.</span>`;
   $("#d-tiles").innerHTML = tile("Pay sensitivity", fmt(M.elast, 2), `likely range ${fmt(M.lo, 2)}–${fmt(M.hi, 2)}`, "acc") +
     tile("Pick the degree job at equal pay", pct(M.parity, 0), "when both jobs offer the same wage") +
     tile("Even-split point", pct(M.indiff[0], 0), "degree job's pay as a share of the electrician's, where boys split 50/50") +
-    tile("Chose the electrician job", pct(ELA.union_share[D.w], 1), "across all wage offers" + (D.w === "w" ? ", adjusted" : ", raw answers"), "mark");
+    tile("Chose the electrician job", pct(ELA.union_share[ADJ], 1), "across all wage offers; " + { w: "adjusted", f: "adjusted incl. race and grade", u: "raw answers" }[ADJ], "mark");
   curve($("#d-curve"), M, ratio, p);
   const sb = ELA.subgroups[D.by];
   $("#d-sub-title").textContent = "Pay sensitivity by " + sb.label.charAt(0).toLowerCase() + sb.label.slice(1);
-  const rows = sb.rows.map(r => r[D.w] ? { label: `${r.cat} (${BANDS[r.band]})`, v: r[D.w].elast, lo: Math.max(0, r[D.w].lo), hi: r[D.w].hi } : { label: `${r.cat}${r.band ? ` (${BANDS[r.band]})` : ""}`, sup: true });
+  const rows = sb.rows.map(r => r[ADJ] ? { label: `${r.cat} (${BANDS[r.band]})`, v: r[ADJ].elast, lo: Math.max(0, r[ADJ].lo), hi: r[ADJ].hi } : { label: `${r.cat}${r.band ? ` (${BANDS[r.band]})` : ""}`, sup: true });
   hbars($("#d-sub"), rows, { labW: 260, refs: [{ v: M.elast }], vfmt: v => fmt(v, 2) });
   $("#d-sub").querySelectorAll("svg text").forEach(t => { if (t.textContent === "not reported: fewer than 25") t.textContent = "not estimated: fewer than 100 respondents"; });
   $("#d-sub").insertAdjacentHTML("beforeend", `<div class="legend"><span><i class="m"></i>All boys: ${fmt(M.elast, 2)}</span><span>Ranges that extend below zero are cut off at zero.</span></div>`);
@@ -592,7 +640,7 @@ function lit(host) {
   });
 }
 function initD() {
-  seg($("#d-w"), [["u", "Raw"], ["w", "Adjusted"]], D.w, v => { D.w = v; renderD(); });
+  adjInit($("#d-w"));
   $("#d-union").oninput = e => { D.union = +e.target.value; renderD(); };
   $("#d-ba").oninput = e => { D.ba = +e.target.value; renderD(); };
   options($("#d-by"), Object.entries(ELA.subgroups).map(([k, v]) => [k, v.label]), D.by);
